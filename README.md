@@ -8,6 +8,7 @@
 | Strike Log | `strike-log/privacy/index.html` | `https://dev-hojung.github.io/app-policies/strike-log/privacy/` |
 | Bounce Tower | `bounce-tower/privacy/index.html` | `https://dev-hojung.github.io/app-policies/bounce-tower/privacy/` |
 | Plain Focus | `plain-focus/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
+| Plain Interval | `plain-interval/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-interval/privacy/` |
 
 - **저장소 이름은 반드시 `app-policies`(하이픈).** Pages URL 경로가 저장소 이름을 따른다. 로컬 폴더명은 회사 규칙상 `app_policies`.
   - 현재 로컬 `origin`은 `dev-hojung/app_policies`(밑줄)를 가리킨다. 그대로 올리면 URL이 `/app_policies/`가 되어 앱 상수·Play 등록 URL과 맞지 않는다. 올린 뒤 GitHub에서 저장소 이름을 `app-policies`로 바꾸고 Pages(main, `/`)를 켠다.
@@ -20,11 +21,12 @@
 | `plain-focus/privacy/` | **게시 가능.** 운영자명·연락처·시행일 채움(2026-11-22). Play Console 등록 URL: `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
 | `bounce-tower/privacy/` | 초안. `DRAFT` 배너와 `noindex` 적용. 대표 확인 값(보관 기간·삭제 기한 등)을 채운 뒤 배너를 지우고 목록에 링크를 단다 |
 | `strike-log/privacy/` | 초안. 위와 같음. 아래 서버 변경이 운영에 배포된 뒤에만 시행 |
+| `plain-interval/privacy/` | 초안(#160, 2026-12-04). `DRAFT` 배너·`noindex` 적용, 목록은 "준비 중"(비링크). 원문은 `hiit_interval_timer/docs/privacy_policy.md`(최종 수정 2026-11-25). 운영자명·보호책임자·연락처는 Plain Focus와 같은 값으로 채움(대표 확인). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaininterval.timer` 확정 전에는 시행 전환 금지 |
 
 - 운영자명(김호정 / Hojung Kim)과 연락처(dev.hojung@gmail.com)는 출시된 Strike Log 앱의 방침에 이미 공개된 값을 썼다.
 - 확인 도구에서 `mailto:` 링크를 허용하도록 수정했다.
 - 각 페이지는 단일 HTML(스타일 내장, JS·외부 리소스 없음). 영어(`#en`) 다음 한국어(`#ko`).
-- 계정 삭제 앵커(Play Console '데이터 삭제' URL 입력용): `strike-log/privacy/#delete-account`, `bounce-tower/privacy/#delete-data`.
+- 계정 삭제 앵커(Play Console '데이터 삭제' URL 입력용): `strike-log/privacy/#delete-account`, `bounce-tower/privacy/#delete-data`, `plain-interval/privacy/#delete-data`.
 - 게시 전 `[대표 확인 필요: …]` 문자열을 모두 실제 값으로 바꾼다: `grep -rn "대표 확인 필요" .`
 - `.nojekyll`: Jekyll 처리 없이 그대로 게시.
 - 앱의 SDK·권한·수집 데이터가 바뀌면 해당 페이지를 같이 고치고 날짜를 갱신한다.
@@ -34,8 +36,18 @@
 `ALL OK`가 나와야 게시한다. 점검 항목:
 - HTML 구조, 외부 리소스·JS 금지, 앵커·상대 링크, EN/KO 섹션 수 일치
 - 시행 중 페이지(목록·Plain Focus)에 `[대표 확인 필요: …]`가 남아 있으면 실패
-- 초안(Strike Log·Bounce Tower) 격리: `noindex`, `DRAFT` 배너, 목록 비링크
+- 초안(Strike Log·Bounce Tower·Plain Interval) 격리: `noindex`, `DRAFT` 배너, 목록 비링크
 - 공개 금지 정보 스캔(`.git`·`.omc` 제외 전 파일): 회사 메일·도메인, 로컬 경로, 개인키, Google/GitHub/AWS 키, 웹훅, JWT, 실제 AdMob 단위 ID, 비밀번호 대입, 사설 IP, 금지 파일(.env·키스토어·key.properties·google-services.json)
+
+## Plain Interval 시행 전환 절차 (#160, 대표가 시행일·패키지명 확정 후)
+
+1. 시행일 채우기: `hiit_interval_timer/docs/privacy_policy.md`(영·한)와 `plain-interval/privacy/index.html`(영·한 meta 줄) 둘 다. 원문을 고쳤다면 "최종 수정일"도 두 파일에서 같이 바꾼다(앱 ARB와 날짜가 같아야 함 — 앱 테스트 `ios_qa_fixes_test.dart`).
+2. 페이지에서 `DRAFT` 배너 줄과 `<meta name="robots" content="noindex">` 삭제.
+3. `tools/check_policies.py`의 `DRAFTS`에서 `plain-interval/privacy/index.html` 제거.
+4. `index.html` Plain Interval 카드의 "Coming soon · 준비 중"을 `<a href="plain-interval/privacy/">Privacy Policy / 개인정보처리방침</a>`로 교체.
+5. `python3 tools/check_policies.py` → `ALL OK` 확인.
+6. 대표가 게시 → Play Console 방침 URL `…/plain-interval/privacy/`, 데이터 삭제 URL `…/plain-interval/privacy/#delete-data` 등록.
+7. 앱 출시 빌드에 `--dart-define=PRIVACY_POLICY_PUBLISHED=true` 적용(앱 상수 URL은 끝 `/` 없음 — 게시 후 기기에서 리다이렉트 확인).
 
 ## 앱별 기존 방침 URL (#32 조사, 2026-11-22)
 

@@ -17,11 +17,12 @@ FILES = [
     "strike-log/privacy/index.html",
     "bounce-tower/privacy/index.html",
     "plain-focus/privacy/index.html",
+    "plain-interval/privacy/index.html",
 ]
 PLACEHOLDER = re.compile(r"\[대표 확인 필요: [^\]]+\]")
 # Pages that are published but not yet in effect: must carry noindex + DRAFT
 # banner and must not be linked from the index page.
-DRAFTS = ["strike-log/privacy/index.html", "bounce-tower/privacy/index.html"]
+DRAFTS = ["strike-log/privacy/index.html", "bounce-tower/privacy/index.html", "plain-interval/privacy/index.html"]
 # Sensitive / internal strings that must never reach the public repo.
 # Some literals are split so this file does not match itself.
 SECRET_PATTERNS = {
