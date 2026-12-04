@@ -26,7 +26,7 @@ DRAFTS = ["strike-log/privacy/index.html", "bounce-tower/privacy/index.html"]
 # Some literals are split so this file does not match itself.
 SECRET_PATTERNS = {
     "company mail/domain": re.compile("imsmobil" + "ity", re.I),
-    "local user path": re.compile(r"/Users/|C:\\\\Users\\\\|/home/[a-z]"),
+    "local user path": re.compile("/Us" + r"ers/|C:\\\\Users\\\\|/home/[a-z]"),
     "private key": re.compile("-----BEGIN [A-Z ]*PRIVATE" + " KEY-----"),
     "Google API key": re.compile(r"AIza[0-9A-Za-z_\-]{35}"),
     "GitHub token": re.compile(r"gh[pousr]_[0-9A-Za-z]{30,}"),

@@ -59,6 +59,7 @@
         <tr><td>Bowling records, clubs, badges</td><td>App features</td><td>Server hosting provider; club scores are visible to club members</td></tr>
         <tr><td>Inquiries you send in the app</td><td>Answering you</td><td>Server hosting provider; Discord (internal notification to us)</td></tr>
         <tr><td>Push token</td><td>Notifications</td><td>Google (Firebase Cloud Messaging)</td></tr>
+        <tr><td>App activity (screens viewed, features used, app opens), app instance ID, approximate location derived from IP address</td><td>Understanding how the app is used and improving it</td><td>Google (Google Analytics for Firebase)</td></tr>
         <tr><td>Advertising ID, IP address, device and ad interaction data</td><td>Ads</td><td>Google (AdMob)</td></tr>
         <tr><td>Crash and error reports, device and app info</td><td>Fixing bugs</td><td>Sentry</td></tr>
       </tbody>
@@ -78,6 +79,7 @@
     <h3>3.2 Information collected automatically</h3>
     <ul>
       <li><strong>Push token:</strong> Firebase Cloud Messaging token and platform (Android/iOS), to send notifications such as club game alerts, new bests and badges. A history of notifications sent to you is stored on our server.</li>
+      <li><strong>Usage analytics:</strong> Google Analytics for Firebase collects which screens you view and which features you use (for example, starting or finishing a game, signing up, joining a club), app activity such as app opens and session starts, an app instance ID (a random identifier for this installation of the app), and your approximate location derived from your IP address. We look at this data only in aggregate, to understand how the app is used and to improve it. These events never include your email address, nickname, bowling scores, user ID or club names, and we do not link analytics data to your account. On Android, Analytics is configured not to collect your advertising ID and not to use the data for ad personalization. Analytics data is collected from the moment you open the app; see section 5.1.</li>
       <li><strong>Advertising data:</strong> collected by Google AdMob — see section 5.</li>
       <li><strong>Crash and error reports:</strong> collected by Sentry when the app crashes or an error occurs: error details, device model, OS and app version, and performance data. We do not attach your account to these reports.</li>
     </ul>
@@ -88,6 +90,7 @@
     <ul>
       <li>Google AdMob and User Messaging Platform (ads and consent) — <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from apps that use its services</a></li>
       <li>Firebase Cloud Messaging (push notifications) — <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy information</a></li>
+      <li>Google Analytics for Firebase (usage analytics) — <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase privacy information</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from apps that use its services</a></li>
       <li>Sentry by Functional Software, Inc. (error reporting) — <a href="https://sentry.io/privacy/" rel="noopener">Sentry Privacy Policy</a></li>
       <li>Railway (server and database hosting) — <a href="https://railway.com/legal/privacy" rel="noopener">Railway Privacy Policy</a></li>
       <li>Resend (sending verification emails) — <a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend Privacy Policy</a></li>
@@ -101,17 +104,19 @@
       <li>Android: reset or delete your advertising ID in <strong>Settings &gt; Privacy &gt; Ads</strong> (menu names vary by device).</li>
       <li>iOS: change tracking permission in <strong>Settings &gt; Privacy &amp; Security &gt; Tracking</strong>.</li>
     </ul>
+    <h3 id="analytics-choices">5.1 Usage analytics choices</h3>
+    <p>There is currently no setting in the app to turn usage analytics off. Because analytics data is not linked to your account, we cannot find or delete the analytics data of a specific device from an email request. Uninstalling the app stops all analytics collection from that device. Google keeps analytics event data for 2 months and then deletes it automatically.</p>
 
     <h2>6. Permissions</h2>
     <ul>
-      <li><strong>Internet:</strong> to connect to our server, load ads and send error reports.</li>
+      <li><strong>Internet:</strong> to connect to our server, load ads, and send error reports and usage analytics.</li>
       <li><strong>Notifications</strong> (Android 13+ and iOS): to show push notifications. You can turn them off in device settings.</li>
       <li><strong>Photos</strong> (iOS photo library / Android photo picker): only when you choose a profile image.</li>
       <li><strong>Advertising ID / tracking (iOS):</strong> for ads, as described in section 5.</li>
     </ul>
 
     <h2 id="delete-account">7. Retention and account deletion</h2>
-    <p>We keep your account data while your account exists. Push tokens are replaced when they change. Email verification codes expire after 5 minutes, and verification records are deleted automatically within 24 hours of creation. Inquiry copies and server error notices in our private Discord channel are deleted within [대표 확인 필요: Discord 문의 사본 보관 기간] after they are resolved, or sooner if you ask. Advertising data and crash reports are kept by Google and Sentry according to their own policies.</p>
+    <p>We keep your account data while your account exists. Push tokens are replaced when they change. Email verification codes expire after 5 minutes, and verification records are deleted automatically within 24 hours of creation. Inquiry copies and server error notices in our private Discord channel are deleted within [대표 확인 필요: Discord 문의 사본 보관 기간] after they are resolved, or sooner if you ask. Advertising data and crash reports are kept by Google and Sentry according to their own policies. Usage analytics is kept by Google for 2 months; because it is not linked to your account, it is not deleted when you delete your account.</p>
     <div class="box">
       <p><strong>How to delete your account</strong></p>
       <ul>
@@ -156,6 +161,7 @@
         <tr><td>볼링 기록, 클럽, 배지</td><td>앱 기능 제공</td><td>서버 호스팅 업체. 클럽 점수는 클럽 멤버에게 공개</td></tr>
         <tr><td>앱에서 보낸 문의</td><td>문의 답변</td><td>서버 호스팅 업체, Discord(운영자 내부 알림)</td></tr>
         <tr><td>푸시 토큰</td><td>알림</td><td>Google(Firebase Cloud Messaging)</td></tr>
+        <tr><td>앱 활동(본 화면, 사용한 기능, 앱 실행), 앱 인스턴스 ID, IP 주소로 추정한 대략적인 위치</td><td>앱 이용 현황 파악과 개선</td><td>Google(Google Analytics for Firebase)</td></tr>
         <tr><td>광고 ID, IP 주소, 기기·광고 상호작용 정보</td><td>광고</td><td>Google(AdMob)</td></tr>
         <tr><td>비정상 종료·오류 보고, 기기·앱 정보</td><td>오류 수정</td><td>Sentry</td></tr>
       </tbody>
@@ -175,6 +181,7 @@
     <h3>3.2 자동으로 수집되는 정보</h3>
     <ul>
       <li><strong>푸시 토큰:</strong> Firebase Cloud Messaging 토큰과 플랫폼(Android/iOS). 클럽 게임 알림, 최고 점수 갱신, 배지 획득 등의 알림을 보내기 위해 씁니다. 보낸 알림 내역은 서버에 저장됩니다.</li>
+      <li><strong>이용 통계:</strong> Google Analytics for Firebase가 이용자가 본 화면과 사용한 기능(예: 게임 시작·완료, 회원가입, 클럽 가입), 앱 실행·세션 시작 같은 앱 활동, 앱 인스턴스 ID(이 앱 설치본을 구분하는 임의의 식별자), IP 주소로 추정한 대략적인 위치를 수집합니다. 운영자는 이 정보를 집계된 형태로만 보고 앱 개선에 씁니다. 이 이벤트에는 이메일, 닉네임, 볼링 점수, 사용자 ID, 클럽명이 들어가지 않으며, 계정과 연결하지 않습니다. Android에서는 Analytics가 광고 ID를 수집하지 않고 광고 개인화에 쓰이지 않도록 설정했습니다. 이용 통계는 앱을 여는 시점부터 수집됩니다. 5.1항을 보세요.</li>
       <li><strong>광고 정보:</strong> Google AdMob이 수집합니다. 5항을 보세요.</li>
       <li><strong>비정상 종료·오류 보고:</strong> 앱이 비정상 종료되거나 오류가 나면 Sentry가 오류 내용, 기기 모델, OS·앱 버전, 성능 정보를 수집합니다. 이 보고에 계정 정보를 붙이지 않습니다.</li>
     </ul>
@@ -186,6 +193,7 @@
     <ul>
       <li>Google LLC — AdMob·User Messaging Platform(광고 게재·동의 관리) — <a href="https://policies.google.com/privacy?hl=ko" rel="noopener">Google 개인정보처리방침</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener">Google의 파트너 앱 정보 사용 방식</a></li>
       <li>Google LLC — Firebase Cloud Messaging(푸시 알림 전송) — <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase 개인정보 안내</a></li>
+      <li>Google LLC — Google Analytics for Firebase(앱 이용 통계 분석) — <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase 개인정보 안내</a></li>
       <li>Functional Software, Inc.(Sentry) — 오류 진단 로그 수집 — <a href="https://sentry.io/privacy/" rel="noopener">Sentry 개인정보처리방침</a></li>
       <li>Railway Corp. — 서버·데이터베이스 호스팅 — <a href="https://railway.com/legal/privacy" rel="noopener">Railway 개인정보처리방침</a></li>
       <li>Resend — 인증 메일 발송 — <a href="https://resend.com/legal/privacy-policy" rel="noopener">Resend 개인정보처리방침</a></li>
@@ -199,17 +207,19 @@
       <li>Android 광고 ID 재설정·삭제: <strong>설정 &gt; 개인정보 보호 &gt; 광고</strong>(기기마다 메뉴 이름이 다를 수 있음).</li>
       <li>iOS 추적 허용 변경: <strong>설정 &gt; 개인정보 보호 및 보안 &gt; 추적</strong>.</li>
     </ul>
+    <h3 id="analytics-choices-ko">5.1 이용 통계 관련 안내</h3>
+    <p>현재 앱 안에는 이용 통계를 끄는 설정이 없습니다. 이용 통계는 계정과 연결되지 않으므로, 운영자가 이메일 요청만으로 특정 기기의 이용 통계를 찾거나 삭제할 수 없습니다. 앱을 삭제하면 해당 기기에서 이용 통계 수집이 멈춥니다. 이용 통계 이벤트 데이터는 Google이 2개월 동안 보관한 뒤 자동으로 삭제합니다.</p>
 
     <h2>6. 권한</h2>
     <ul>
-      <li><strong>인터넷:</strong> 서버 연결, 광고 로딩, 오류 보고 전송.</li>
+      <li><strong>인터넷:</strong> 서버 연결, 광고 로딩, 오류 보고·이용 통계 전송.</li>
       <li><strong>알림</strong>(Android 13 이상, iOS): 푸시 알림 표시. 기기 설정에서 끌 수 있습니다.</li>
       <li><strong>사진</strong>(iOS 사진 보관함 / Android 사진 선택 도구): 프로필 이미지를 고를 때만 사용합니다.</li>
       <li><strong>광고 ID / 추적(iOS):</strong> 5항의 광고 목적.</li>
     </ul>
 
     <h2 id="delete-account-ko">7. 보유 기간과 계정 삭제 (파기)</h2>
-    <p>계정 정보는 계정이 있는 동안 보유합니다. 푸시 토큰은 바뀌면 새 값으로 교체됩니다. 이메일 인증번호는 5분 뒤 만료되고, 인증 기록은 생성 후 24시간 안에 자동으로 삭제됩니다. 운영자 전용 Discord 채널의 문의 사본과 서버 오류 알림은 처리 완료 후 [대표 확인 필요: Discord 문의 사본 보관 기간] 안에 삭제하며, 요청하면 더 일찍 삭제합니다. 광고 정보와 오류 보고는 Google과 Sentry가 각 사의 정책에 따라 보관합니다.</p>
+    <p>계정 정보는 계정이 있는 동안 보유합니다. 푸시 토큰은 바뀌면 새 값으로 교체됩니다. 이메일 인증번호는 5분 뒤 만료되고, 인증 기록은 생성 후 24시간 안에 자동으로 삭제됩니다. 운영자 전용 Discord 채널의 문의 사본과 서버 오류 알림은 처리 완료 후 [대표 확인 필요: Discord 문의 사본 보관 기간] 안에 삭제하며, 요청하면 더 일찍 삭제합니다. 광고 정보와 오류 보고는 Google과 Sentry가 각 사의 정책에 따라 보관합니다. 이용 통계는 Google이 2개월 동안 보관하며, 계정과 연결되지 않으므로 회원 탈퇴 시 함께 삭제되지 않습니다.</p>
     <div class="box">
       <p><strong>계정 삭제 방법</strong></p>
       <ul>
@@ -236,7 +246,7 @@
       <thead><tr><th>이전받는 자</th><th>국가</th><th>이전 항목</th><th>보유 기간</th></tr></thead>
       <tbody>
         <tr><td>Railway Corp.</td><td>[대표 확인 필요: 서버 국가·리전]</td><td>계정, 볼링 기록, 클럽, 문의, 푸시 토큰</td><td>회원 탈퇴 시까지</td></tr>
-        <tr><td>Google LLC</td><td>미국 등</td><td>푸시 토큰, 광고 ID, IP 주소, 기기·광고 상호작용 정보</td><td>Google 정책에 따름</td></tr>
+        <tr><td>Google LLC</td><td>미국 등</td><td>푸시 토큰, 광고 ID, IP 주소, 기기·광고 상호작용 정보, 앱 활동(화면·기능 사용 이벤트), 앱 인스턴스 ID</td><td>Google 정책에 따름</td></tr>
         <tr><td>Functional Software, Inc.(Sentry)</td><td>미국 등</td><td>오류 내용, 기기·OS·앱 버전</td><td>Sentry 정책에 따름</td></tr>
         <tr><td>Resend</td><td>미국 등</td><td>이메일 주소, 인증번호(메일 본문)</td><td>Resend 정책에 따름</td></tr>
         <tr><td>Discord Inc.</td><td>미국 등</td><td>문의 내용, 사용자 ID, 닉네임, 일부를 가린 계정 이메일, 회신 이메일, 서버 오류 정보</td><td>문의 처리 완료 후 [대표 확인 필요: Discord 문의 사본 보관 기간] 또는 삭제 요청 시까지</td></tr>
