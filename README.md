@@ -23,7 +23,7 @@
 | `404.html` | 게시 가능 (#259). `noindex`. 링크는 `/app-policies/` 절대 경로만(어느 깊이의 주소에서도 열리므로). 모든 앱 방침 링크, 초안 버튼은 문구 끝에 `(Draft · 초안)` (#264) |
 | `plain-focus/privacy/` | **게시 가능.** 운영자명·연락처·시행일 채움(2026-11-22). Play Console 등록 URL: `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
 | `bounce-tower/privacy/` | 초안. `DRAFT` 배너와 `noindex` 적용. 목록·404에서 링크됨(초안 배지). 대표 확인 값(보관 기간·삭제 기한 등)을 채운 뒤 배너를 지우고 시행 중으로 전환한다 |
-| `strike-log/privacy/` | 초안. 위와 같음(목록·404에서 링크됨). 아래 서버 변경이 운영에 배포된 뒤에만 시행 |
+| `strike-log/privacy/` | 초안 — **시행 전환 대기(#265)**. 앱은 이미 출시돼 앱·서버가 이 주소를 방침으로 연결함(아래 URL 표). 채운 값(#265 A단계): 운영자명 김호정/Hojung Kim, 문의 이메일·보호책임자, 삭제 처리 기한 7일(`strike_log_app/docs/account-deletion.md`와 같음). 남은 값 9곳: 시행일(영·한 4곳), Discord 문의 사본 보관 기간(3곳), 서버 국가·리전(2곳). 아래 "Strike Log 시행 전환 절차"로 전환 |
 | `plain-interval/privacy/` | 초안(#160, 2026-12-04). `DRAFT` 배너·`noindex` 적용, 목록·404에서 링크됨(초안 배지). 원문은 `hiit_interval_timer/docs/privacy_policy.md`(최종 수정 2026-11-25). 운영자명·보호책임자·연락처는 Plain Focus와 같은 값으로 채움(대표 확인). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaininterval.timer` 확정 전에는 시행 전환 금지 |
 | `plain-cards/privacy/` | 초안(#259, 2026-12-09). `DRAFT` 배너·`noindex`, 목록·404에서 링크됨(초안 배지). 근거는 `plain_cards` 코드(sqflite 덱·카드, shared_preferences 설정, 광고 SDK만 네트워크 사용, 권한 INTERNET + 광고 SDK 권한). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaincards.app`·운영자/연락처 재사용·방침 경로 확정 전에는 시행 전환 금지 |
 
@@ -71,6 +71,16 @@
 6. `python3 tools/check_policies.py` → `ALL OK` 확인.
 7. 대표가 게시 → Play Console 방침 URL `…/plain-cards/privacy/`, 데이터 삭제 URL `…/plain-cards/privacy/#delete-data` 등록.
 
+## Strike Log 시행 전환 절차 (#265, 대표가 남은 값 확정·서버 배포 확인 후)
+
+1. 남은 빈칸 9곳 채우기: 시행일(영어 meta 줄 2곳·한국어 meta 줄 2곳, 같은 날), Discord 문의 사본 보관 기간(EN 7항·KO 7항·KO 국외이전 표 Discord 행, 같은 값), 서버 국가·리전(EN 11항·KO 국외이전 표 Railway 행, 같은 값). `grep -n "대표 확인 필요" strike-log/privacy/index.html` → 0건.
+2. 페이지에서 `DRAFT` 배너 줄과 `<meta name="robots" content="noindex">` 삭제.
+3. `tools/check_policies.py`의 `DRAFTS`에서 `strike-log/privacy/index.html` 제거(`DELETE_ANCHOR`의 `strike-log: delete-account`는 유지).
+4. `index.html` Strike Log 카드: 배지를 `<span class="badge badge-live">In effect · 시행 중</span>`로 바꾸고 Plain Focus 카드 바로 아래로 이동(순서 PF → SL → PI → PC → BT). 카드 위 주석의 시행 중·초안 목록도 고친다.
+5. `404.html`의 `/app-policies/strike-log/privacy/` 버튼 문구 끝 ` (Draft · 초안)` 삭제, Plain Focus 버튼 바로 아래로 이동.
+6. 이 README 게시 상태 표·점검 항목(시행 중/초안 목록)·아래 "게시 전제 조건"에 운영 배포 확인 날짜를 적는다. `python3 tools/check_policies.py` → `ALL OK`.
+7. 대표가 게시 → 서버 `PRIVACY_POLICY_REDIRECT=true`, Play Console 방침 URL `…/strike-log/privacy/`, 데이터 삭제 URL `…/strike-log/privacy/#delete-account` 등록, Data safety 점검.
+
 ## 새 앱 방침 추가 절차
 
 1. `<앱-슬러그>/privacy/index.html` 생성: 기존 초안(예: `plain-cards`)을 복사해 공통 틀(상단 목록 링크, DRAFT 배너, `noindex`, 영·한 날짜 줄, sticky EN/KO 바, 하단 목록 링크)을 유지하고 본문만 앱 코드 근거로 쓴다. 근거가 없는 값은 `[대표 확인 필요: …]`. 삭제 앵커는 `id="delete-data"` / `id="delete-data-ko"`.
@@ -86,12 +96,14 @@
 |---|---|---|---|
 | Plain Focus | `AppInfo.privacyPolicyUrl` = `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` | 위와 같음 | 이 저장소가 원본 |
 | Plain Cards | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/plain_cards/privacy` (밑줄) | 없음(미게시) | 이 저장소 폴더는 `plain-cards`. 경로 통일은 대표 결정 (#259) |
-| Strike Log | 앱 내장 화면(`PrivacyPolicyPage`)만, 외부 URL 상수 없음 | `https://dev-hojung.github.io/strike_log_app/privacy` (`strike_log_app/docs/`) | 이 저장소 페이지는 초안. 교체 여부는 대표 결정 |
+| Strike Log | `LegalUrls.privacyPolicy` = `https://dev-hojung.github.io/app-policies/strike-log/privacy/` (#132, `lib/core/constants/legal_urls.dart`). 서버 `GET /privacy`도 `PRIVACY_POLICY_REDIRECT=true`일 때 같은 주소로 리다이렉트 | 옛 방침 `https://dev-hojung.github.io/strike_log_app/privacy` (`strike_log_app/docs/`, 시행일 2026-05-22) | 앱이 이미 이 저장소 주소를 씀 → 시행 전환 필요(#265). Play Console URL 교체·옛 방침 정리는 대표 작업 |
 | Bounce Tower | 없음 (Flutter·WebView 코드에 방침 URL 없음) | `https://dev-hojung.github.io/bounce_tower/privacy`, `/delete-account` (`bounce_tower/docs/`) | 이 저장소 페이지는 초안. 교체 여부는 대표 결정 |
 
 ## 게시 전제 조건 (Strike Log)
 
 Strike Log 방침은 아래 서버 변경(`strike_log_api`)이 **운영 서버에 배포된 뒤에** 게시한다. 배포 전에 게시하면 방침과 실제 동작이 다르다.
+
+- 코드 확인(#265, 2026-12-09, 읽기 전용 git): 세 변경의 커밋(`15cac2c` #123, `afc65e4` #170, `3706f73` #246)이 모두 `origin/main`(HEAD `5ea2157`)에 들어 있다. Railway가 `main`을 자동 배포하는지와 실제 운영 반영 여부는 대표가 Railway 배포 기록으로 확인한다(미확인).
 
 | 방침 문구 | 근거 코드 |
 |---|---|
