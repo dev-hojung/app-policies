@@ -2,9 +2,12 @@
 
     python3 tools/check_policies.py
 
-Checks: tag balance, no external resources/JS, anchors and relative links
-resolve, rel=noopener on external links, EN/KO section counts match,
-no "(추정)" left, and lists remaining placeholders.
+Checks: tag balance, no external resources/JS, anchors and links resolve
+(relative `path/#anchor` and root-absolute `/app-policies/...`), rel=noopener
+on external links, EN/KO section counts match, common page header (top/bottom
+list link, sticky EN/KO nav, EN and KO date lines that agree), index badges
+match DRAFTS, draft isolation (noindex, banner, never linked from index/404),
+404 page rules, no "(추정)" left, secret scan, and lists remaining placeholders.
 """
 import os
 import re
@@ -12,17 +15,32 @@ import sys
 from html.parser import HTMLParser
 
 VOID = {"meta", "br", "link", "img", "hr", "input"}
-FILES = [
-    "index.html",
-    "strike-log/privacy/index.html",
-    "bounce-tower/privacy/index.html",
-    "plain-focus/privacy/index.html",
-    "plain-interval/privacy/index.html",
-]
+SITE_ROOT = "/app-policies/"  # GitHub Pages project path (repo name)
+# Policy pages: one folder per app. Order = order on the index page.
+APPS = {
+    "plain-focus": "Plain Focus",
+    "plain-interval": "Plain Interval",
+    "plain-cards": "Plain Cards",
+    "strike-log": "Strike Log",
+    "bounce-tower": "Bounce Tower",
+}
+# Play Console "data deletion" anchor per app (EN; KO adds "-ko").
+DELETE_ANCHOR = {"strike-log": "delete-account"}
+POLICIES = [f"{slug}/privacy/index.html" for slug in APPS]
+FILES = ["index.html", "404.html"] + POLICIES
 PLACEHOLDER = re.compile(r"\[대표 확인 필요: [^\]]+\]")
 # Pages that are published but not yet in effect: must carry noindex + DRAFT
-# banner and must not be linked from the index page.
-DRAFTS = ["strike-log/privacy/index.html", "bounce-tower/privacy/index.html", "plain-interval/privacy/index.html"]
+# banner and must not be linked from the index page or the 404 page.
+DRAFTS = [
+    "strike-log/privacy/index.html",
+    "bounce-tower/privacy/index.html",
+    "plain-interval/privacy/index.html",
+    "plain-cards/privacy/index.html",
+]
+BADGE = {
+    "live": ("badge-live", "In effect · 시행 중"),
+    "soon": ("badge-soon", "Coming soon · 준비 중"),
+}
 # Sensitive / internal strings that must never reach the public repo.
 # Some literals are split so this file does not match itself.
 SECRET_PATTERNS = {
@@ -40,6 +58,7 @@ SECRET_PATTERNS = {
 }
 SKIP_DIRS = {".git", ".omc", "__pycache__"}
 FORBIDDEN_FILES = re.compile(r"(\.env|\.jks|\.keystore|key\.properties|google-services\.json|GoogleService-Info\.plist)$")
+NOINDEX = '<meta name="robots" content="noindex">'
 
 
 class Page(HTMLParser):
@@ -75,6 +94,38 @@ class Page(HTMLParser):
             self.lang = None
 
 
+_ids_cache = {}
+
+
+def ids_of(path):
+    if path not in _ids_cache:
+        p = Page()
+        p.feed(open(path, encoding="utf-8").read())
+        _ids_cache[path] = set(p.ids)
+    return _ids_cache[path]
+
+
+def resolve(page, href):
+    """Map an internal href to (repo-relative file, fragment) or (None, reason).
+
+    Relative hrefs resolve against the page's folder; `/app-policies/...`
+    resolves against the repo root; any other `/...` href is an error.
+    """
+    path, _, frag = href.partition("#")
+    if path.startswith(SITE_ROOT):
+        rel = path[len(SITE_ROOT):]
+    elif path.startswith("/"):
+        return None, f"absolute link outside {SITE_ROOT}: {href}"
+    else:
+        rel = os.path.join(os.path.dirname(page), path)
+    rel = os.path.normpath(rel) if rel else "."
+    if not rel.endswith(".html"):
+        rel = os.path.normpath(os.path.join(rel, "index.html"))
+    if rel.startswith(".."):
+        return None, f"link leaves the site: {href}"
+    return rel, frag
+
+
 def check(path):
     src = open(path, encoding="utf-8").read()
     p = Page()
@@ -100,15 +151,73 @@ def check(path):
             if href[1:] not in p.ids:
                 errs.append(f"broken anchor {href}")
         else:
-            target = os.path.normpath(os.path.join(os.path.dirname(path), href, "index.html"))
-            if not os.path.exists(target):
+            if path == "404.html" and not href.startswith(SITE_ROOT):
+                # 404.html is served at any depth: only root-absolute links work.
+                errs.append(f"404.html must use {SITE_ROOT} absolute links: {href}")
+                continue
+            target, frag = resolve(path, href)
+            if target is None:
+                errs.append(frag)
+            elif not os.path.exists(target):
                 errs.append(f"broken link {href}")
+            elif frag and frag not in ids_of(target):
+                errs.append(f"broken anchor in link {href}")
     for need in ("<!DOCTYPE html>", 'charset="utf-8"', 'name="viewport"', '<html lang="en">', "<title>"):
         if need not in src:
             errs.append(f"missing {need}")
-    if path != "index.html" and p.h2["en"] != p.h2["ko"]:
-        errs.append(f"EN/KO section count differs {p.h2}")
+    if path in POLICIES:
+        if p.h2["en"] != p.h2["ko"]:
+            errs.append(f"EN/KO section count differs {p.h2}")
+        errs += check_header(path, src)
+    if path == "404.html" and NOINDEX not in src:
+        errs.append("404.html: missing noindex")
     return p, errs, PLACEHOLDER.findall(src)
+
+
+KO_DATE = re.compile(r"(\d{4})년 (\d{1,2})월 (\d{1,2})일")
+
+
+def norm_date(value):
+    """'2026-11-22' and '2026년 11월 22일' -> '2026-11-22'; placeholders -> themselves."""
+    value = value.strip()
+    m = KO_DATE.fullmatch(value)
+    if m:
+        return f"{int(m[1]):04d}-{int(m[2]):02d}-{int(m[3]):02d}"
+    return value
+
+
+def check_header(path, src):
+    """Common page header/footer every policy page must have (spec AC-7~10)."""
+    errs = []
+    h1 = src.find("<h1")
+    en_start = src.find('<section id="en"')
+    ko_start = src.find('<section id="ko"')
+    if min(h1, en_start, ko_start) < 0:
+        return ["missing <h1>, section#en or section#ko"]
+    if '<p class="crumb"><a href="../../">' not in src[:h1]:
+        errs.append("missing top '← All policies' link above <h1>")
+    if not re.search(r'<footer><a href="\.\./\.\./">', src[ko_start:]):
+        errs.append("missing bottom '← All policies' link in footer")
+    nav = re.search(r'<nav class="lang"[^>]*>(.*?)</nav>', src[:en_start], re.S)
+    if not nav or 'href="#en"' not in nav[1] or 'href="#ko"' not in nav[1]:
+        errs.append("missing nav.lang with #en and #ko before section#en")
+    if "position:sticky" not in src.replace(" ", ""):
+        errs.append("nav.lang is not sticky")
+    if "scroll-margin-top" not in src:
+        errs.append("missing scroll-margin-top for anchors")
+    en = re.search(r'<p class="meta">Effective date: (.+?) · Last updated: (.+?)</p>', src[h1:en_start])
+    if not en:
+        errs.append("missing EN date line (Effective date / Last updated)")
+    ko = re.search(
+        r'<h2 class="langhead">한국어</h2>\s*<p class="meta">시행일: (.+?) · 최종 수정일: (.+?)</p>', src[ko_start:]
+    )
+    if not ko:
+        errs.append("missing KO date line (시행일 / 최종 수정일) right below the 한국어 heading")
+    if en and ko:
+        for label, e, k in (("effective", en[1], ko[1]), ("last updated", en[2], ko[2])):
+            if norm_date(e) != norm_date(k):
+                errs.append(f"EN/KO {label} date differs: {e!r} vs {k!r}")
+    return errs
 
 
 def scan_secrets():
@@ -134,24 +243,90 @@ def scan_secrets():
     return scanned, errs
 
 
+def internal_targets(page):
+    """Repo-relative folders linked from a page, e.g. 'plain-focus/privacy'."""
+    p = Page()
+    p.feed(open(page, encoding="utf-8").read())
+    out = set()
+    for href, _ in p.hrefs:
+        if href.startswith(("http", "mailto:", "#")):
+            continue
+        target, _ = resolve(page, href)
+        if target:
+            out.add(os.path.dirname(target))
+    return out
+
+
 def check_drafts():
     errs = []
-    index = open("index.html", encoding="utf-8").read()
+    entry_pages = ["index.html", "404.html"]
+    linked = {page: internal_targets(page) for page in entry_pages}
     for f in DRAFTS:
         src = open(f, encoding="utf-8").read()
-        if not re.search(r'<meta name="robots" content="noindex">', src):
+        if NOINDEX not in src:
             errs.append(f"{f}: missing noindex")
         if "DRAFT — not yet in effect" not in src:
             errs.append(f"{f}: missing DRAFT banner")
-        link = f.replace("index.html", "")
-        if f'href="{link}"' in index:
-            errs.append(f"index.html links draft page {link}")
+        folder = os.path.dirname(f)
+        for page in entry_pages:
+            if any(t == folder or t.startswith(folder + "/") for t in linked[page]):
+                errs.append(f"{page} links draft page {folder}/ (any #anchor form counts)")
+    for f in POLICIES:
+        if f not in DRAFTS and NOINDEX in open(f, encoding="utf-8").read():
+            errs.append(f"{f}: in-effect page must not be noindex")
+    return errs
+
+
+def check_index():
+    """Index cards: order, badge text matches DRAFTS, in-effect links (AC-1~6, 16)."""
+    errs = []
+    src = open("index.html", encoding="utf-8").read()
+    cards = re.findall(r'<li class="app-card" id="app-([a-z-]+)">(.*?)</li>', src, re.S)
+    order = [slug for slug, _ in cards]
+    if order != sorted(APPS, key=lambda s: (f"{s}/privacy/index.html" in DRAFTS, list(APPS).index(s))):
+        errs.append(f"card order {order} (in effect first, then {list(APPS)} order)")
+    live = set()
+    for slug, body in cards:
+        name = APPS.get(slug)
+        if name is None:
+            errs.append(f"unknown card app-{slug}")
+            continue
+        state = "soon" if f"{slug}/privacy/index.html" in DRAFTS else "live"
+        cls, text = BADGE[state]
+        if f"<h2>{name}</h2>" not in body:
+            errs.append(f"app-{slug}: missing <h2>{name}</h2>")
+        if not re.search(rf'class="badge {cls}">{re.escape(text)}<', body):
+            errs.append(f"app-{slug}: badge must be '{text}' ({cls})")
+        if not re.search(r'<p class="app-desc">[^<]+ · [^<]+</p>', body):
+            errs.append(f"app-{slug}: missing EN · KO description")
+        if state == "live":
+            live.add(slug)
+            anchor = DELETE_ANCHOR.get(slug, "delete-data")
+            for need in (f'href="{slug}/privacy/"', f'href="{slug}/privacy/#{anchor}"'):
+                if need not in body:
+                    errs.append(f"app-{slug}: in-effect card missing {need}")
+        elif "<a " in body:
+            errs.append(f"app-{slug}: coming-soon card must not contain links")
+    missing = set(APPS) - set(order)
+    if missing:
+        errs.append(f"missing cards {sorted(missing)}")
+    desc = re.search(r'<meta name="description" content="([^"]*)">', src)
+    for name in APPS.values():
+        if not desc or name not in desc[1]:
+            errs.append(f"meta description missing {name}")
+    in404 = {t.split("/")[0] for t in internal_targets("404.html") if t not in ("", ".")}
+    if in404 != live:
+        errs.append(f"404.html policy links {sorted(in404)} != in-effect apps {sorted(live)}")
     return errs
 
 
 def main():
     ok = True
     all_ph = {}
+    missing = [f for f in FILES if not os.path.exists(f)]
+    if missing:
+        print(f"MISSING files: {missing}\n\nFAILED")
+        sys.exit(1)
     for f in FILES:
         p, errs, ph = check(f)
         if f not in DRAFTS and ph:
@@ -161,8 +336,11 @@ def main():
         status = "OK" if not errs else "; ".join(errs)
         print(f"{f}: sections en={p.h2['en']} ko={p.h2['ko']} links={len(p.hrefs)} placeholders={len(ph)} -> {status}")
         ok = ok and not errs
+    ierrs = check_index()
+    print(f"\nIndex cards / badges / 404 links: " + ("OK" if not ierrs else "; ".join(ierrs)))
+    ok = ok and not ierrs
     derrs = check_drafts()
-    print(f"\nDraft isolation ({len(DRAFTS)} pages): " + ("OK" if not derrs else "; ".join(derrs)))
+    print(f"Draft isolation ({len(DRAFTS)} pages): " + ("OK" if not derrs else "; ".join(derrs)))
     ok = ok and not derrs
     scanned, serrs = scan_secrets()
     print(f"Secret/internal-info scan ({scanned} files): " + ("OK" if not serrs else ""))

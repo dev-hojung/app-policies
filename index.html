@@ -4,22 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>App Privacy Policies</title>
-<meta name="description" content="Privacy policies for Strike Log, Bounce Tower, Plain Focus and Plain Interval.">
+<meta name="description" content="Privacy policies for Plain Focus, Plain Interval, Plain Cards, Strike Log and Bounce Tower.">
 <style>
-  :root { --fg:#1d1f23; --muted:#5c6370; --line:#e3e6eb; --bg:#ffffff; --card:#f6f7f9; --accent:#1f5fd6; }
+  :root { --fg:#1d1f23; --muted:#5c6370; --line:#e3e6eb; --bg:#ffffff; --card:#f6f7f9; --accent:#1f5fd6;
+          --badge-live-bg:#e6f4ea; --badge-live-fg:#135e32; --badge-live-border:#b7dfc4;
+          --badge-soon-bg:#eef0f4; --badge-soon-fg:#49505c; --badge-soon-border:#d4d8e0;
+          --page-px:16px; }
   @media (prefers-color-scheme: dark) {
-    :root { --fg:#e8eaed; --muted:#a0a7b4; --line:#30343b; --bg:#15171a; --card:#1e2125; --accent:#7aa7ff; }
+    :root { --fg:#e8eaed; --muted:#a0a7b4; --line:#30343b; --bg:#15171a; --card:#1e2125; --accent:#7aa7ff;
+            --badge-live-bg:#132a1d; --badge-live-fg:#81e0a3; --badge-live-border:#245439;
+            --badge-soon-bg:#262a31; --badge-soon-fg:#c2c8d4; --badge-soon-border:#3b414c; }
   }
+  @media (min-width: 600px) { :root { --page-px:20px; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; overflow-wrap:anywhere; }
-  main { max-width:760px; margin:0 auto; padding:32px 20px 48px; }
-  h1 { font-size:1.6rem; line-height:1.3; margin:0 0 4px; }
-  .sub { color:var(--muted); margin:0 0 24px; }
+  main { max-width:760px; margin:0 auto; padding:32px var(--page-px) 48px; }
+  h1 { font-size:1.5rem; line-height:1.3; margin:0 0 6px; }
+  @media (min-width: 600px) { h1 { font-size:1.65rem; } }
+  .sub { color:var(--muted); margin:0 0 8px; font-size:.9375rem; }
+  .intro { color:var(--muted); margin:0 0 24px; font-size:.9375rem; line-height:1.5; }
   ul.apps { list-style:none; padding:0; margin:0 0 32px; display:grid; gap:12px; }
-  ul.apps li { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
-  ul.apps h2 { font-size:1.15rem; margin:0 0 4px; }
-  ul.apps p { margin:0 0 8px; color:var(--muted); font-size:.95rem; }
+  .app-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  .app-head { display:flex; gap:12px; align-items:flex-start; }
+  .app-mark { flex:0 0 36px; width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:.85rem; font-weight:700; letter-spacing:-.02em; }
+  .mark-pf { background:#b83b2b; } .mark-pi { background:#0f6e5c; } .mark-pc { background:#3252b8; }
+  .mark-sl { background:#5b439c; } .mark-bt { background:#a64d00; }
+  .app-body { flex:1; min-width:0; }
+  .app-title-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; }
+  @media (min-width: 520px) { .app-title-row { justify-content:space-between; } }
+  .app-card h2 { font-size:1.15rem; line-height:1.35; margin:0; }
+  .app-desc { margin:4px 0 0; color:var(--muted); font-size:.9375rem; line-height:1.5; }
+  .badge { display:inline-flex; align-items:center; gap:6px; padding:3px 10px; border-radius:999px; border:1px solid; font-size:.78rem; font-weight:600; line-height:1.2; white-space:nowrap; }
+  .badge::before { content:""; width:8px; height:8px; border-radius:50%; box-sizing:border-box; }
+  .badge-live { background:var(--badge-live-bg); color:var(--badge-live-fg); border-color:var(--badge-live-border); }
+  .badge-live::before { background:var(--badge-live-fg); }
+  .badge-soon { background:var(--badge-soon-bg); color:var(--badge-soon-fg); border-color:var(--badge-soon-border); }
+  .badge-soon::before { border:1.5px solid var(--badge-soon-fg); }
+  .card-links { display:grid; gap:8px; margin-top:14px; }
+  .card-links a { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; padding:8px 14px; background:var(--bg); border:1px solid var(--line); border-radius:8px; text-decoration:none; font-size:.9375rem; font-weight:500; line-height:1.4; }
+  .card-links a::after { content:"→"; flex:0 0 auto; }
   a { color:var(--accent); }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
   footer { border-top:1px solid var(--line); padding-top:16px; color:var(--muted); font-size:.9rem; }
 </style>
 </head>
@@ -27,28 +52,59 @@
 <main>
   <h1>App Privacy Policies<br><span lang="ko">앱 개인정보처리방침</span></h1>
   <p class="sub">Developer / 개발자: Hojung Kim (김호정)</p>
+  <p class="intro">Choose an app to read its privacy policy.<br><span lang="ko">앱을 골라 방침을 확인하세요.</span></p>
 
+  <!-- 카드 순서: 시행 중 → 준비 중(Plain Interval, Plain Cards, Strike Log, Bounce Tower).
+       준비 중 카드에는 링크를 넣지 않는다. 시행 전환 절차는 README 참고. -->
   <ul class="apps">
-    <li>
-      <h2>Plain Focus</h2>
-      <p>Minimal Pomodoro timer · 미니멀 포모도로 타이머</p>
-      <a href="plain-focus/privacy/">Privacy Policy / 개인정보처리방침</a>
+    <li class="app-card" id="app-plain-focus">
+      <div class="app-head">
+        <span class="app-mark mark-pf" aria-hidden="true">PF</span>
+        <div class="app-body">
+          <div class="app-title-row"><h2>Plain Focus</h2><span class="badge badge-live">In effect · 시행 중</span></div>
+          <p class="app-desc">Minimal Pomodoro timer · 미니멀 포모도로 타이머</p>
+        </div>
+      </div>
+      <div class="card-links">
+        <a href="plain-focus/privacy/">Privacy Policy / 개인정보처리방침</a>
+        <a href="plain-focus/privacy/#delete-data">How to delete your data / 데이터 삭제 방법</a>
+      </div>
     </li>
-    <!-- 준비 중: plain-interval, strike-log, bounce-tower 방침은 대표 확인 값이 채워지면 링크를 추가한다 (README 참고) -->
-    <li>
-      <h2>Plain Interval</h2>
-      <p>HIIT &amp; Tabata interval timer · HIIT·타바타 인터벌 타이머</p>
-      <p>Coming soon · 준비 중</p>
+    <li class="app-card" id="app-plain-interval">
+      <div class="app-head">
+        <span class="app-mark mark-pi" aria-hidden="true">PI</span>
+        <div class="app-body">
+          <div class="app-title-row"><h2>Plain Interval</h2><span class="badge badge-soon">Coming soon · 준비 중</span></div>
+          <p class="app-desc">HIIT &amp; Tabata interval timer · HIIT·타바타 인터벌 타이머</p>
+        </div>
+      </div>
     </li>
-    <li>
-      <h2>Strike Log</h2>
-      <p>Bowling score tracker with clubs · 볼링 점수 기록·클럽 앱</p>
-      <p>Coming soon · 준비 중</p>
+    <li class="app-card" id="app-plain-cards">
+      <div class="app-head">
+        <span class="app-mark mark-pc" aria-hidden="true">PC</span>
+        <div class="app-body">
+          <div class="app-title-row"><h2>Plain Cards</h2><span class="badge badge-soon">Coming soon · 준비 중</span></div>
+          <p class="app-desc">Offline flashcards · 오프라인 플래시카드</p>
+        </div>
+      </div>
     </li>
-    <li>
-      <h2>Bounce Tower</h2>
-      <p>Casual arcade game · 캐주얼 게임</p>
-      <p>Coming soon · 준비 중</p>
+    <li class="app-card" id="app-strike-log">
+      <div class="app-head">
+        <span class="app-mark mark-sl" aria-hidden="true">SL</span>
+        <div class="app-body">
+          <div class="app-title-row"><h2>Strike Log</h2><span class="badge badge-soon">Coming soon · 준비 중</span></div>
+          <p class="app-desc">Bowling score tracker with clubs · 볼링 점수 기록·클럽 앱</p>
+        </div>
+      </div>
+    </li>
+    <li class="app-card" id="app-bounce-tower">
+      <div class="app-head">
+        <span class="app-mark mark-bt" aria-hidden="true">BT</span>
+        <div class="app-body">
+          <div class="app-title-row"><h2>Bounce Tower</h2><span class="badge badge-soon">Coming soon · 준비 중</span></div>
+          <p class="app-desc">Casual arcade game · 캐주얼 게임</p>
+        </div>
+      </div>
     </li>
   </ul>
 

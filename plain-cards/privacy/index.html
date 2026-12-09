@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plain Cards Privacy Policy</title>
+<meta name="description" content="Privacy policy for the Plain Cards flashcard app (com.plaincards.app).">
+<style>
+  :root { --fg:#1d1f23; --muted:#5c6370; --line:#e3e6eb; --bg:#ffffff; --card:#f6f7f9; --accent:#1f5fd6;
+          --draft-bg:#fef7e0; --draft-fg:#6b4400; --draft-border:#e8c56b;
+          --page-px:16px; --sticky-h:65px; --scroll-offset:80px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8eaed; --muted:#a0a7b4; --line:#30343b; --bg:#15171a; --card:#1e2125; --accent:#7aa7ff;
+            --draft-bg:#2b2310; --draft-fg:#f5cf7a; --draft-border:#614b1c; }
+  }
+  @media (min-width: 600px) { :root { --page-px:20px; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; overflow-wrap:anywhere; }
+  main { max-width:760px; margin:0 auto; padding:16px var(--page-px) 48px; }
+  h1 { font-size:1.6rem; line-height:1.3; margin:0 0 6px; }
+  h2 { font-size:1.2rem; margin:36px 0 8px; padding-top:8px; border-top:1px solid var(--line); }
+  .meta { color:var(--muted); font-size:.92rem; margin:0 0 14px; }
+  .crumb { margin:0 0 4px; }
+  .crumb a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font-size:.9375rem; font-weight:500; }
+  /* EN/KO bar stays on screen while scrolling (CSS only, no JS). Height = --sticky-h. */
+  nav.lang { position:sticky; top:0; z-index:10; display:flex; gap:8px; flex-wrap:wrap; margin:0 calc(var(--page-px) * -1) 12px; padding:10px var(--page-px); background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.lang a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--line); border-radius:999px; text-decoration:none; background:var(--card); font-weight:500; }
+  /* Anchors (#en, #ko, #delete-data, #delete-account) are not hidden under the sticky bar. */
+  section[id], h2[id], h3[id] { scroll-margin-top:var(--scroll-offset); }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+  .langhead { font-size:1.35rem; margin:40px 0 0; }
+  a { color:var(--accent); }
+  ul { padding-left:1.2em; }
+  li { margin:4px 0; }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 12px; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; min-width:520px; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:var(--card); }
+  tr:last-child td { border-bottom:0; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:12px 0; }
+  .box.draft { background:var(--draft-bg); color:var(--draft-fg); border-color:var(--draft-border); border-left:3px solid var(--draft-border); }
+  footer { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="crumb"><a href="../../">← All policies / 전체 방침 목록</a></p>
+  <h1>Plain Cards Privacy Policy</h1>
+  <p class="box draft"><strong>DRAFT — not yet in effect.</strong> <span lang="ko">초안 — 아직 시행 전입니다.</span></p>
+  <p class="meta">Effective date: [대표 확인 필요: 시행일] · Last updated: 2026-12-09</p>
+  <nav class="lang" aria-label="Language">
+    <a href="#en">English</a>
+    <a href="#ko" lang="ko">한국어</a>
+  </nav>
+
+  <!-- ============================ ENGLISH ============================ -->
+  <section id="en" lang="en">
+    <h2 class="langhead">English</h2>
+
+    <h2>1. Who we are</h2>
+    <p>This policy applies to the <strong>Plain Cards</strong> flashcard app (Android package <code>com.plaincards.app</code>, and the iOS version), operated by Hojung Kim, an individual developer ("we", "us"). Plain Cards works without an account.</p>
+
+    <h2>2. Summary</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>What is handled</th><th>Why</th><th>Shared with</th></tr></thead>
+      <tbody>
+        <tr><td>Decks, cards, settings (stored on your device only)</td><td>App features</td><td>No one — it never leaves your device</td></tr>
+        <tr><td>Advertising ID, IP address, device and ad interaction data</td><td>Ads</td><td>Google (AdMob)</td></tr>
+      </tbody>
+    </table></div>
+    <p>We do not run servers, and we do not receive, sell or share the data stored in the app. The advertising SDK in the app collects some data, as described in section 5.</p>
+
+    <h2>3. Data stored on your device</h2>
+    <ul>
+      <li>Decks: name, and when each deck was created, last edited and last studied.</li>
+      <li>Cards: the front and back text you type, their order, and when each card was created and last edited.</li>
+      <li>Settings: language, appearance, and whether to shuffle cards when reviewing.</li>
+      <li>App state: whether the sample deck has been added on first launch, whether your first session is complete, and when the last full-screen ad was shown.</li>
+    </ul>
+    <p>If you write personal information on a card, it is also stored only on your device. This data is not sent to us.</p>
+
+    <h2>4. Third-party services</h2>
+    <ul>
+      <li>Google AdMob and User Messaging Platform (ads and consent) — <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from apps that use its services</a></li>
+    </ul>
+    <p>The app itself does not use analytics or crash-reporting services; the Google ad SDK may collect crash and performance (diagnostic) data, as described in section 5.</p>
+
+    <h2>5. Advertising and consent</h2>
+    <p>The app shows ads from Google AdMob on some screens. No ads are shown or requested while you are reviewing cards. To deliver and measure ads and prevent fraud, Google may collect your advertising ID, IP address, approximate location, device information, ad interactions and crash and performance (diagnostic) data. Users in the EEA, the UK and Switzerland are asked for consent first.</p>
+    <ul>
+      <li>Change your ad consent: <strong>Settings &gt; Privacy options</strong> (shown when consent applies in your region).</li>
+      <li>Android: reset or delete your advertising ID in <strong>Settings &gt; Privacy &gt; Ads</strong> (menu names vary by device).</li>
+      <li>iPhone: the app asks for permission to track (App Tracking Transparency) before your advertising identifier (IDFA) can be used; the app works the same if you decline. Change it anytime in <strong>Settings &gt; Privacy &amp; Security &gt; Tracking</strong>.</li>
+    </ul>
+
+    <h2>6. Permissions</h2>
+    <ul>
+      <li><strong>Internet:</strong> only to load ads.</li>
+      <li><strong>Network state and advertising ID:</strong> added by the Google ad SDK to deliver ads.</li>
+    </ul>
+    <p>The app does not use notifications, exact alarms or vibration, and does not access your contacts, photos, files, camera, microphone or location.</p>
+
+    <h2 id="delete-data">7. Retention and deletion</h2>
+    <p>There is no automatic deletion period: your data stays on your device until you delete it. Deleting a deck also deletes all cards in it. Advertising data is kept by Google according to its policies.</p>
+    <div class="box">
+      <p><strong>How to delete your data</strong></p>
+      <ul>
+        <li>Uninstall the app, or clear its storage (Android: Settings &gt; Apps &gt; Plain Cards &gt; Storage &gt; Clear data).</li>
+        <li>Uninstalling the app deletes your decks and cards, and they cannot be restored.</li>
+        <li>Because there is no account or server, we hold no data about you to delete.</li>
+      </ul>
+    </div>
+
+    <h2>8. Your rights and choices</h2>
+    <p>You control all app data on your device and can delete it at any time. You can change ad consent or your advertising ID as described above. If you are in the EEA or the UK, you may also complain to your local data protection authority.</p>
+
+    <h2>9. Children</h2>
+    <p>Plain Cards is not directed at children under 13 (under 14 in Korea) and does not knowingly collect their personal information.</p>
+
+    <h2>10. Security</h2>
+    <p>App data stays on your device and is protected by your device's security. Ad requests made by the Google SDK use encrypted connections.</p>
+
+    <h2>11. International transfers</h2>
+    <p>Data collected by Google AdMob may be processed in countries other than yours, including the United States.</p>
+
+    <h2>12. Changes to this policy</h2>
+    <p>We will post any changes on this page and update the date above.</p>
+
+    <h2>13. Contact</h2>
+    <p>Hojung Kim<br>Email: <a href="mailto:dev.hojung@gmail.com">dev.hojung@gmail.com</a></p>
+  </section>
+
+  <!-- ============================ 한국어 ============================ -->
+  <section id="ko" lang="ko">
+    <h2 class="langhead">한국어</h2>
+    <p class="meta">시행일: [대표 확인 필요: 시행일] · 최종 수정일: 2026년 12월 9일</p>
+
+    <h2>1. 운영자 및 적용 범위</h2>
+    <p>이 방침은 <strong>Plain Cards(플레인 카드)</strong> 플래시카드 앱(Android 패키지 <code>com.plaincards.app</code> 및 iOS 버전)에 적용되며, 운영자는 개인 개발자 김호정(이하 "운영자")입니다. Plain Cards는 계정 없이 사용합니다.</p>
+
+    <h2>2. 요약</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>처리 항목</th><th>목적</th><th>제공·위탁 대상</th></tr></thead>
+      <tbody>
+        <tr><td>덱, 카드, 설정(기기에만 저장)</td><td>앱 기능 제공</td><td>없음 — 기기 밖으로 나가지 않음</td></tr>
+        <tr><td>광고 ID, IP 주소, 기기·광고 상호작용 정보</td><td>광고</td><td>Google(AdMob)</td></tr>
+      </tbody>
+    </table></div>
+    <p>운영자는 서버를 운영하지 않으며 앱에 저장된 정보를 받거나 판매·공유하지 않습니다. 다만 앱에 포함된 광고 SDK가 5항과 같이 일부 정보를 수집합니다.</p>
+
+    <h2>3. 기기에 저장되는 정보</h2>
+    <ul>
+      <li>덱: 이름, 만든 시각, 마지막으로 고친 시각, 마지막으로 학습한 시각.</li>
+      <li>카드: 앞면·뒷면에 직접 입력한 텍스트, 순서, 만든 시각, 마지막으로 고친 시각.</li>
+      <li>설정: 언어, 화면 모드, 복습할 때 카드 섞기 여부.</li>
+      <li>앱 동작 기록: 첫 실행 때 샘플 덱을 넣었는지, 첫 세션을 마쳤는지, 마지막 전면 광고를 표시한 시각.</li>
+    </ul>
+    <p>카드에 개인정보를 적으면 그 내용도 기기에만 저장됩니다. 이 정보는 운영자에게 전송되지 않습니다.</p>
+
+    <h2>4. 외부 서비스 (개인정보 처리 위탁)</h2>
+    <ul>
+      <li>Google LLC — AdMob·User Messaging Platform(광고 게재·동의 관리) — <a href="https://policies.google.com/privacy?hl=ko" rel="noopener">Google 개인정보처리방침</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener">Google의 파트너 앱 정보 사용 방식</a></li>
+    </ul>
+    <p>앱 자체는 분석·오류 보고 서비스를 사용하지 않습니다. 다만 Google 광고 SDK가 5항과 같이 충돌·성능(진단) 정보를 수집할 수 있습니다.</p>
+
+    <h2>5. 광고와 동의</h2>
+    <p>앱은 일부 화면에 Google AdMob 광고를 표시합니다. 카드를 복습하는 동안에는 광고를 요청하거나 표시하지 않습니다. 광고 제공·성과 측정·부정 행위 방지를 위해 Google이 광고 ID, IP 주소, 대략적인 위치, 기기 정보, 광고 상호작용 정보, 충돌·성능(진단) 정보를 수집할 수 있습니다(자동 수집 장치). EEA·영국·스위스 이용자에게는 먼저 동의를 받습니다.</p>
+    <ul>
+      <li>광고 동의 변경: <strong>설정 &gt; 개인정보 설정</strong>(동의가 적용되는 지역에서 표시).</li>
+      <li>Android 광고 ID 재설정·삭제: <strong>설정 &gt; 개인정보 보호 &gt; 광고</strong>(기기마다 메뉴 이름이 다를 수 있음).</li>
+      <li>iPhone: 광고 식별자(IDFA)를 쓰기 전에 추적 허용 여부(앱 추적 투명성)를 묻습니다. 허용하지 않아도 앱은 똑같이 동작하며, <strong>설정 &gt; 개인정보 보호 및 보안 &gt; 추적</strong>에서 언제든 바꿀 수 있습니다.</li>
+    </ul>
+
+    <h2>6. 권한</h2>
+    <ul>
+      <li><strong>인터넷:</strong> 광고를 불러올 때만 사용합니다.</li>
+      <li><strong>네트워크 상태·광고 ID:</strong> 광고 게재를 위해 Google 광고 SDK가 추가합니다.</li>
+    </ul>
+    <p>알림, 정확한 알람, 진동을 사용하지 않으며 연락처, 사진, 파일, 카메라, 마이크, 위치에는 접근하지 않습니다.</p>
+
+    <h2 id="delete-data-ko">7. 보유 기간과 삭제 (파기)</h2>
+    <p>자동 삭제 기한은 없으며, 정보는 이용자가 지울 때까지 기기에 남습니다. 덱을 지우면 그 덱의 카드도 함께 지워집니다. 광고 정보는 Google 정책에 따라 보관됩니다.</p>
+    <div class="box">
+      <p><strong>데이터 삭제 방법</strong></p>
+      <ul>
+        <li>앱을 삭제하거나 기기 설정에서 앱 저장공간을 지우세요(Android: 설정 &gt; 애플리케이션 &gt; Plain Cards &gt; 저장공간 &gt; 데이터 삭제).</li>
+        <li>앱을 삭제하면 덱과 카드도 지워지며 되살릴 수 없습니다.</li>
+        <li>계정과 서버가 없으므로 운영자가 보관하는 삭제 대상 정보는 없습니다.</li>
+      </ul>
+    </div>
+
+    <h2>8. 이용자의 권리와 행사 방법</h2>
+    <p>기기의 앱 데이터는 이용자가 직접 관리하며 언제든 지울 수 있습니다. 위 방법으로 광고 동의·광고 ID를 바꿀 수 있습니다. 권리 관련 문의는 13항의 연락처로 해 주세요. EEA·영국 이용자는 거주국 감독기관에 민원을 낼 수 있습니다.</p>
+
+    <h2>9. 아동</h2>
+    <p>Plain Cards는 만 14세 미만 아동(해외는 13세 미만)을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+
+    <h2>10. 안전성 확보 조치</h2>
+    <p>앱 데이터는 기기에만 있으며 기기의 보안 기능으로 보호됩니다. Google SDK의 광고 요청은 암호화된 연결을 사용합니다.</p>
+
+    <h2>11. 개인정보의 국외 이전</h2>
+    <p>Google AdMob이 수집하는 정보(광고 ID, IP 주소, 기기·광고 상호작용 정보)는 광고 요청 시 네트워크로 Google LLC(미국 등)에 전송되어 Google 정책에 따라 보관될 수 있습니다. 광고 ID 삭제와 맞춤 광고 동의 철회로 이를 제한할 수 있습니다.</p>
+
+    <h2>12. 방침 변경</h2>
+    <p>변경 사항은 이 페이지에 게시하고 위 날짜를 갱신합니다.</p>
+
+    <h2>13. 문의 및 개인정보 보호책임자</h2>
+    <p>개인정보 보호책임자: 김호정<br>이메일: <a href="mailto:dev.hojung@gmail.com">dev.hojung@gmail.com</a></p>
+  </section>
+
+  <footer><a href="../../">← All policies / 전체 방침 목록</a></footer>
+</main>
+</body>
+</html>

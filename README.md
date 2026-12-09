@@ -9,6 +9,8 @@
 | Bounce Tower | `bounce-tower/privacy/index.html` | `https://dev-hojung.github.io/app-policies/bounce-tower/privacy/` |
 | Plain Focus | `plain-focus/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
 | Plain Interval | `plain-interval/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-interval/privacy/` |
+| Plain Cards | `plain-cards/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-cards/privacy/` (앱 상수는 `plain_cards` — 아래 전환 절차 0단계) |
+| 404 | `404.html` | 없는 주소 전체 (GitHub Pages가 저장소 루트의 `404.html`을 보여 줌) |
 
 - **저장소 이름은 반드시 `app-policies`(하이픈).** Pages URL 경로가 저장소 이름을 따른다. 로컬 폴더명은 회사 규칙상 `app_policies`.
   - 현재 로컬 `origin`은 `dev-hojung/app_policies`(밑줄)를 가리킨다. 그대로 올리면 URL이 `/app_policies/`가 되어 앱 상수·Play 등록 URL과 맞지 않는다. 올린 뒤 GitHub에서 저장소 이름을 `app-policies`로 바꾸고 Pages(main, `/`)를 켠다.
@@ -17,16 +19,19 @@
 
 | 페이지 | 상태 |
 |---|---|
-| `index.html` | 게시 가능 (Plain Focus만 링크, 나머지는 "준비 중") |
+| `index.html` | 게시 가능. 카드 5개, 상태 배지(`In effect · 시행 중` / `Coming soon · 준비 중`). 시행 중(Plain Focus)만 방침·데이터 삭제 링크, 나머지는 링크 없음 (#259) |
+| `404.html` | 게시 가능 (#259). `noindex`. 링크는 `/app-policies/` 절대 경로만(어느 깊이의 주소에서도 열리므로). 시행 중 방침만 링크 |
 | `plain-focus/privacy/` | **게시 가능.** 운영자명·연락처·시행일 채움(2026-11-22). Play Console 등록 URL: `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
 | `bounce-tower/privacy/` | 초안. `DRAFT` 배너와 `noindex` 적용. 대표 확인 값(보관 기간·삭제 기한 등)을 채운 뒤 배너를 지우고 목록에 링크를 단다 |
 | `strike-log/privacy/` | 초안. 위와 같음. 아래 서버 변경이 운영에 배포된 뒤에만 시행 |
 | `plain-interval/privacy/` | 초안(#160, 2026-12-04). `DRAFT` 배너·`noindex` 적용, 목록은 "준비 중"(비링크). 원문은 `hiit_interval_timer/docs/privacy_policy.md`(최종 수정 2026-11-25). 운영자명·보호책임자·연락처는 Plain Focus와 같은 값으로 채움(대표 확인). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaininterval.timer` 확정 전에는 시행 전환 금지 |
+| `plain-cards/privacy/` | 초안(#259, 2026-12-09). `DRAFT` 배너·`noindex`, 목록 "준비 중"(비링크). 근거는 `plain_cards` 코드(sqflite 덱·카드, shared_preferences 설정, 광고 SDK만 네트워크 사용, 권한 INTERNET + 광고 SDK 권한). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaincards.app`·운영자/연락처 재사용·방침 경로 확정 전에는 시행 전환 금지 |
 
 - 운영자명(김호정 / Hojung Kim)과 연락처(dev.hojung@gmail.com)는 출시된 Strike Log 앱의 방침에 이미 공개된 값을 썼다.
 - 확인 도구에서 `mailto:` 링크를 허용하도록 수정했다.
 - 각 페이지는 단일 HTML(스타일 내장, JS·외부 리소스 없음). 영어(`#en`) 다음 한국어(`#ko`).
-- 계정 삭제 앵커(Play Console '데이터 삭제' URL 입력용): `strike-log/privacy/#delete-account`, `bounce-tower/privacy/#delete-data`, `plain-interval/privacy/#delete-data`.
+- 계정 삭제 앵커(Play Console '데이터 삭제' URL 입력용): `strike-log/privacy/#delete-account`, `bounce-tower/privacy/#delete-data`, `plain-interval/privacy/#delete-data`, `plain-cards/privacy/#delete-data`. 이 URL·앵커는 바꾸지 않는다.
+- 방침 페이지 공통 틀(#259): 상단·하단 "← All policies" 링크, 스크롤해도 남는 EN/KO 바(CSS `position: sticky`, 높이 65px), 앵커 가림 방지(`scroll-margin-top: 80px`), 영어 날짜 줄과 한국어 섹션 맨 위 날짜 줄(값이 같아야 함). 본문(`section#en`·`#ko`)은 이 틀 작업에서 바꾸지 않았다.
 - 게시 전 `[대표 확인 필요: …]` 문자열을 모두 실제 값으로 바꾼다: `grep -rn "대표 확인 필요" .`
 - `.nojekyll`: Jekyll 처리 없이 그대로 게시.
 - 앱의 SDK·권한·수집 데이터가 바뀌면 해당 페이지를 같이 고치고 날짜를 갱신한다.
@@ -34,9 +39,12 @@
 ## 게시 전 점검 (`python3 tools/check_policies.py`)
 
 `ALL OK`가 나와야 게시한다. 점검 항목:
-- HTML 구조, 외부 리소스·JS 금지, 앵커·상대 링크, EN/KO 섹션 수 일치
-- 시행 중 페이지(목록·Plain Focus)에 `[대표 확인 필요: …]`가 남아 있으면 실패
-- 초안(Strike Log·Bounce Tower·Plain Interval) 격리: `noindex`, `DRAFT` 배너, 목록 비링크
+- HTML 구조, 외부 리소스·JS 금지, EN/KO 섹션 수 일치
+- 링크: `경로#앵커`는 대상 파일과 그 안의 `id`까지 확인. `/app-policies/…` 절대 경로는 저장소 루트 기준, 그 밖의 `/…`는 실패. `404.html`은 절대 경로만 허용
+- 방침 페이지 공통 틀: 상단·하단 목록 링크, sticky `nav.lang`(#en·#ko), `scroll-margin-top`, 영어·한국어 날짜 줄과 두 날짜의 일치(`2026-11-22` = `2026년 11월 22일`)
+- 목록: 카드 순서, 배지 글자와 `DRAFTS` 일치, 시행 중 카드의 방침·삭제 링크, `meta description`에 5개 앱, 404의 방침 링크 = 시행 중 앱
+- 시행 중 페이지(목록·404·Plain Focus)에 `[대표 확인 필요: …]`가 남아 있으면 실패
+- 초안(Strike Log·Bounce Tower·Plain Interval·Plain Cards) 격리: `noindex`, `DRAFT` 배너, 목록·404에서 비링크(`…/privacy/#…`·절대 경로 형태 포함)
 - 공개 금지 정보 스캔(`.git`·`.omc` 제외 전 파일): 회사 메일·도메인, 로컬 경로, 개인키, Google/GitHub/AWS 키, 웹훅, JWT, 실제 AdMob 단위 ID, 비밀번호 대입, 사설 IP, 금지 파일(.env·키스토어·key.properties·google-services.json)
 
 ## Plain Interval 시행 전환 절차 (#160, 대표가 시행일·패키지명 확정 후)
@@ -44,16 +52,36 @@
 1. 시행일 채우기: `hiit_interval_timer/docs/privacy_policy.md`(영·한)와 `plain-interval/privacy/index.html`(영·한 meta 줄) 둘 다. 원문을 고쳤다면 "최종 수정일"도 두 파일에서 같이 바꾼다(앱 ARB와 날짜가 같아야 함 — 앱 테스트 `ios_qa_fixes_test.dart`).
 2. 페이지에서 `DRAFT` 배너 줄과 `<meta name="robots" content="noindex">` 삭제.
 3. `tools/check_policies.py`의 `DRAFTS`에서 `plain-interval/privacy/index.html` 제거.
-4. `index.html` Plain Interval 카드의 "Coming soon · 준비 중"을 `<a href="plain-interval/privacy/">Privacy Policy / 개인정보처리방침</a>`로 교체.
-5. `python3 tools/check_policies.py` → `ALL OK` 확인.
+4. `index.html` Plain Interval 카드: 배지를 `<span class="badge badge-live">In effect · 시행 중</span>`로 바꾸고, Plain Focus 카드처럼 `<div class="card-links">`에 `plain-interval/privacy/`와 `plain-interval/privacy/#delete-data` 링크 2개를 넣는다. 카드를 시행 중 카드 바로 아래(준비 중 카드보다 위)로 옮긴다.
+5. `404.html` `.action-list`에 `/app-policies/plain-interval/privacy/` 보조 버튼을 추가하고 `python3 tools/check_policies.py` → `ALL OK` 확인.
 6. 대표가 게시 → Play Console 방침 URL `…/plain-interval/privacy/`, 데이터 삭제 URL `…/plain-interval/privacy/#delete-data` 등록.
 7. 앱 출시 빌드에 `--dart-define=PRIVACY_POLICY_PUBLISHED=true` 적용(앱 상수 URL은 끝 `/` 없음 — 게시 후 기기에서 리다이렉트 확인).
+
+## Plain Cards 시행 전환 절차 (#259, 대표 확정 후)
+
+0. **경로 확정과 앱 상수 정합.** 앱 상수 `plain_cards/lib/app_scope.dart` `AppInfo.privacyPolicyUrl` 기본값은 `…/app-policies/plain_cards/privacy`(밑줄), 이 사이트 폴더는 `plain-cards/`(하이픈)다. 그대로면 앱 링크가 404로 간다. 기획 추천은 하이픈 통일(앱 상수를 `…/plain-cards/privacy/`로 변경, Plain Cards 출시 준비 업무에서 처리). 밑줄을 고르면 이 폴더 이름과 점검 도구 `APPS`·`DRAFTS`를 함께 바꾼다.
+1. 대표 확정: 패키지명 `com.plaincards.app`, 운영자·보호책임자·연락처(다른 앱과 같은 값 사용 여부), 대상 연령(Play 설정 13세 이상), 시행일.
+2. 시행일 채우기: 영어 meta 줄과 한국어 섹션 meta 줄 둘 다(같은 날). 앱 코드가 바뀌었으면 3·6항(저장 정보·권한)을 코드와 다시 대조하고 "최종 수정일"을 갱신한다.
+3. 페이지에서 `DRAFT` 배너 줄과 `<meta name="robots" content="noindex">` 삭제.
+4. `tools/check_policies.py`의 `DRAFTS`에서 `plain-cards/privacy/index.html` 제거.
+5. `index.html` Plain Cards 카드: 배지를 `In effect · 시행 중`(`badge-live`)으로, `card-links`에 `plain-cards/privacy/`·`plain-cards/privacy/#delete-data` 링크 추가, 시행 중 카드 묶음으로 이동. `404.html`에 `/app-policies/plain-cards/privacy/` 버튼 추가.
+6. `python3 tools/check_policies.py` → `ALL OK` 확인.
+7. 대표가 게시 → Play Console 방침 URL `…/plain-cards/privacy/`, 데이터 삭제 URL `…/plain-cards/privacy/#delete-data` 등록.
+
+## 새 앱 방침 추가 절차
+
+1. `<앱-슬러그>/privacy/index.html` 생성: 기존 초안(예: `plain-cards`)을 복사해 공통 틀(상단 목록 링크, DRAFT 배너, `noindex`, 영·한 날짜 줄, sticky EN/KO 바, 하단 목록 링크)을 유지하고 본문만 앱 코드 근거로 쓴다. 근거가 없는 값은 `[대표 확인 필요: …]`. 삭제 앵커는 `id="delete-data"` / `id="delete-data-ko"`.
+2. `tools/check_policies.py`: `APPS`에 슬러그·이름 추가(목록 순서), `DRAFTS`에 추가. 삭제 앵커가 `delete-data`가 아니면 `DELETE_ANCHOR`에도 추가.
+3. `index.html`: `<li class="app-card" id="app-<슬러그>">` 카드를 `Coming soon · 준비 중` 배지로 추가(링크 없음), `meta description`에 앱 이름 추가. 모노그램 색은 `.mark-*`에 추가.
+4. README 페이지 표·게시 상태 표에 행 추가.
+5. `python3 tools/check_policies.py` → `ALL OK`.
 
 ## 앱별 기존 방침 URL (#32 조사, 2026-11-22)
 
 | 앱 | 앱 안 링크 | 현재 쓰는 웹 URL | 비고 |
 |---|---|---|---|
 | Plain Focus | `AppInfo.privacyPolicyUrl` = `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` | 위와 같음 | 이 저장소가 원본 |
+| Plain Cards | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/plain_cards/privacy` (밑줄) | 없음(미게시) | 이 저장소 폴더는 `plain-cards`. 경로 통일은 대표 결정 (#259) |
 | Strike Log | 앱 내장 화면(`PrivacyPolicyPage`)만, 외부 URL 상수 없음 | `https://dev-hojung.github.io/strike_log_app/privacy` (`strike_log_app/docs/`) | 이 저장소 페이지는 초안. 교체 여부는 대표 결정 |
 | Bounce Tower | 없음 (Flutter·WebView 코드에 방침 URL 없음) | `https://dev-hojung.github.io/bounce_tower/privacy`, `/delete-account` (`bounce_tower/docs/`) | 이 저장소 페이지는 초안. 교체 여부는 대표 결정 |
 
