@@ -54,8 +54,9 @@
   <p class="sub">Developer / 개발자: Hojung Kim (김호정)</p>
   <p class="intro">Choose an app to read its privacy policy.<br><span lang="ko">앱을 골라 방침을 확인하세요.</span></p>
 
-  <!-- 카드 순서: 시행 중 → 준비 중(Plain Interval, Plain Cards, Strike Log, Bounce Tower).
-       준비 중 카드에는 링크를 넣지 않는다. 시행 전환 절차는 README 참고. -->
+  <!-- 카드 순서: 시행 중 → 초안(Plain Interval, Plain Cards, Strike Log, Bounce Tower).
+       모든 카드에 방침·데이터 삭제 링크 2개를 단다(#264). 초안은 "Draft · 초안" 배지.
+       새 앱은 README "새 앱 방침 추가 절차" — 카드·링크가 빠지면 tools/check_policies.py가 실패한다. -->
   <ul class="apps">
     <li class="app-card" id="app-plain-focus">
       <div class="app-head">
@@ -74,36 +75,52 @@
       <div class="app-head">
         <span class="app-mark mark-pi" aria-hidden="true">PI</span>
         <div class="app-body">
-          <div class="app-title-row"><h2>Plain Interval</h2><span class="badge badge-soon">Coming soon · 준비 중</span></div>
+          <div class="app-title-row"><h2>Plain Interval</h2><span class="badge badge-soon">Draft · 초안</span></div>
           <p class="app-desc">HIIT &amp; Tabata interval timer · HIIT·타바타 인터벌 타이머</p>
         </div>
+      </div>
+      <div class="card-links">
+        <a href="plain-interval/privacy/">Privacy Policy / 개인정보처리방침</a>
+        <a href="plain-interval/privacy/#delete-data">How to delete your data / 데이터 삭제 방법</a>
       </div>
     </li>
     <li class="app-card" id="app-plain-cards">
       <div class="app-head">
         <span class="app-mark mark-pc" aria-hidden="true">PC</span>
         <div class="app-body">
-          <div class="app-title-row"><h2>Plain Cards</h2><span class="badge badge-soon">Coming soon · 준비 중</span></div>
+          <div class="app-title-row"><h2>Plain Cards</h2><span class="badge badge-soon">Draft · 초안</span></div>
           <p class="app-desc">Offline flashcards · 오프라인 플래시카드</p>
         </div>
+      </div>
+      <div class="card-links">
+        <a href="plain-cards/privacy/">Privacy Policy / 개인정보처리방침</a>
+        <a href="plain-cards/privacy/#delete-data">How to delete your data / 데이터 삭제 방법</a>
       </div>
     </li>
     <li class="app-card" id="app-strike-log">
       <div class="app-head">
         <span class="app-mark mark-sl" aria-hidden="true">SL</span>
         <div class="app-body">
-          <div class="app-title-row"><h2>Strike Log</h2><span class="badge badge-soon">Coming soon · 준비 중</span></div>
+          <div class="app-title-row"><h2>Strike Log</h2><span class="badge badge-soon">Draft · 초안</span></div>
           <p class="app-desc">Bowling score tracker with clubs · 볼링 점수 기록·클럽 앱</p>
         </div>
+      </div>
+      <div class="card-links">
+        <a href="strike-log/privacy/">Privacy Policy / 개인정보처리방침</a>
+        <a href="strike-log/privacy/#delete-account">How to delete your data / 데이터 삭제 방법</a>
       </div>
     </li>
     <li class="app-card" id="app-bounce-tower">
       <div class="app-head">
         <span class="app-mark mark-bt" aria-hidden="true">BT</span>
         <div class="app-body">
-          <div class="app-title-row"><h2>Bounce Tower</h2><span class="badge badge-soon">Coming soon · 준비 중</span></div>
+          <div class="app-title-row"><h2>Bounce Tower</h2><span class="badge badge-soon">Draft · 초안</span></div>
           <p class="app-desc">Casual arcade game · 캐주얼 게임</p>
         </div>
+      </div>
+      <div class="card-links">
+        <a href="bounce-tower/privacy/">Privacy Policy / 개인정보처리방침</a>
+        <a href="bounce-tower/privacy/#delete-data">How to delete your data / 데이터 삭제 방법</a>
       </div>
     </li>
   </ul>

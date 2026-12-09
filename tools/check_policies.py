@@ -6,8 +6,13 @@ Checks: tag balance, no external resources/JS, anchors and links resolve
 (relative `path/#anchor` and root-absolute `/app-policies/...`), rel=noopener
 on external links, EN/KO section counts match, common page header (top/bottom
 list link, sticky EN/KO nav, EN and KO date lines that agree), index badges
-match DRAFTS, draft isolation (noindex, banner, never linked from index/404),
-404 page rules, no "(추정)" left, secret scan, and lists remaining placeholders.
+match DRAFTS, every app in APPS has a card with policy + delete links and a
+404 button (drafts marked "Draft · 초안"), every `<slug>/privacy/` folder on
+disk is registered in APPS, draft markers (noindex + DRAFT banner), 404 page
+rules, no "(추정)" left, secret scan, and lists remaining placeholders.
+
+Adding a new app: register it in APPS (and DRAFTS while not in effect). Any
+missing card, link or 404 button then makes this check fail (#264).
 """
 import os
 import re
@@ -30,7 +35,7 @@ POLICIES = [f"{slug}/privacy/index.html" for slug in APPS]
 FILES = ["index.html", "404.html"] + POLICIES
 PLACEHOLDER = re.compile(r"\[대표 확인 필요: [^\]]+\]")
 # Pages that are published but not yet in effect: must carry noindex + DRAFT
-# banner and must not be linked from the index page or the 404 page.
+# banner. They ARE linked from the index and 404 pages, marked "Draft · 초안" (#264).
 DRAFTS = [
     "strike-log/privacy/index.html",
     "bounce-tower/privacy/index.html",
@@ -39,8 +44,9 @@ DRAFTS = [
 ]
 BADGE = {
     "live": ("badge-live", "In effect · 시행 중"),
-    "soon": ("badge-soon", "Coming soon · 준비 중"),
+    "draft": ("badge-soon", "Draft · 초안"),
 }
+DRAFT_LABEL = "(Draft · 초안)"  # suffix on 404 buttons that point to a draft
 # Sensitive / internal strings that must never reach the public repo.
 # Some literals are split so this file does not match itself.
 SECRET_PATTERNS = {
@@ -243,55 +249,66 @@ def scan_secrets():
     return scanned, errs
 
 
-def internal_targets(page):
-    """Repo-relative folders linked from a page, e.g. 'plain-focus/privacy'."""
-    p = Page()
-    p.feed(open(page, encoding="utf-8").read())
-    out = set()
-    for href, _ in p.hrefs:
-        if href.startswith(("http", "mailto:", "#")):
-            continue
-        target, _ = resolve(page, href)
-        if target:
-            out.add(os.path.dirname(target))
-    return out
-
-
 def check_drafts():
+    """Draft pages keep noindex + DRAFT banner; in-effect pages are indexable."""
     errs = []
-    entry_pages = ["index.html", "404.html"]
-    linked = {page: internal_targets(page) for page in entry_pages}
     for f in DRAFTS:
+        if f not in POLICIES:
+            errs.append(f"DRAFTS entry {f} is not an APPS policy page (typo?)")
+            continue
         src = open(f, encoding="utf-8").read()
         if NOINDEX not in src:
             errs.append(f"{f}: missing noindex")
         if "DRAFT — not yet in effect" not in src:
             errs.append(f"{f}: missing DRAFT banner")
-        folder = os.path.dirname(f)
-        for page in entry_pages:
-            if any(t == folder or t.startswith(folder + "/") for t in linked[page]):
-                errs.append(f"{page} links draft page {folder}/ (any #anchor form counts)")
     for f in POLICIES:
         if f not in DRAFTS and NOINDEX in open(f, encoding="utf-8").read():
             errs.append(f"{f}: in-effect page must not be noindex")
     return errs
 
 
+def check_registry():
+    """Every `<slug>/privacy/index.html` on disk must be registered in APPS."""
+    errs = []
+    for name in sorted(os.listdir(".")):
+        if name in SKIP_DIRS or not os.path.isdir(name):
+            continue
+        if os.path.isfile(os.path.join(name, "privacy", "index.html")) and name not in APPS:
+            errs.append(f"unregistered policy folder {name}/ (add to APPS)")
+    return errs
+
+
+def links_404():
+    """{slug: [link text, ...]} for every policy link on 404.html."""
+    src = open("404.html", encoding="utf-8").read()
+    out = {}
+    for href, text in re.findall(r'<a [^>]*href="([^"]+)"[^>]*>(.*?)</a>', src, re.S):
+        if not href.startswith(SITE_ROOT):
+            continue
+        target, _ = resolve("404.html", href)
+        if not target:
+            continue
+        folder = os.path.dirname(target)
+        if folder in ("", "."):
+            continue
+        out.setdefault(folder.split("/")[0], []).append(text)
+    return out
+
+
 def check_index():
-    """Index cards: order, badge text matches DRAFTS, in-effect links (AC-1~6, 16)."""
+    """Index cards + 404 buttons for every app in APPS (#259 AC-1~6, #264)."""
     errs = []
     src = open("index.html", encoding="utf-8").read()
     cards = re.findall(r'<li class="app-card" id="app-([a-z-]+)">(.*?)</li>', src, re.S)
     order = [slug for slug, _ in cards]
     if order != sorted(APPS, key=lambda s: (f"{s}/privacy/index.html" in DRAFTS, list(APPS).index(s))):
         errs.append(f"card order {order} (in effect first, then {list(APPS)} order)")
-    live = set()
     for slug, body in cards:
         name = APPS.get(slug)
         if name is None:
             errs.append(f"unknown card app-{slug}")
             continue
-        state = "soon" if f"{slug}/privacy/index.html" in DRAFTS else "live"
+        state = "draft" if f"{slug}/privacy/index.html" in DRAFTS else "live"
         cls, text = BADGE[state]
         if f"<h2>{name}</h2>" not in body:
             errs.append(f"app-{slug}: missing <h2>{name}</h2>")
@@ -299,14 +316,14 @@ def check_index():
             errs.append(f"app-{slug}: badge must be '{text}' ({cls})")
         if not re.search(r'<p class="app-desc">[^<]+ · [^<]+</p>', body):
             errs.append(f"app-{slug}: missing EN · KO description")
-        if state == "live":
-            live.add(slug)
-            anchor = DELETE_ANCHOR.get(slug, "delete-data")
-            for need in (f'href="{slug}/privacy/"', f'href="{slug}/privacy/#{anchor}"'):
-                if need not in body:
-                    errs.append(f"app-{slug}: in-effect card missing {need}")
-        elif "<a " in body:
-            errs.append(f"app-{slug}: coming-soon card must not contain links")
+        # Every card (in effect or draft) links its policy and its delete anchor.
+        anchor = DELETE_ANCHOR.get(slug, "delete-data")
+        for need in (f'href="{slug}/privacy/"', f'href="{slug}/privacy/#{anchor}"'):
+            if need not in body:
+                errs.append(f"app-{slug}: card missing {need}")
+        for href in re.findall(r'href="([^"]*)"', body):
+            if not href.startswith(f"{slug}/privacy/"):
+                errs.append(f"app-{slug}: card links another page {href!r} (must start with {slug}/privacy/)")
     missing = set(APPS) - set(order)
     if missing:
         errs.append(f"missing cards {sorted(missing)}")
@@ -314,15 +331,26 @@ def check_index():
     for name in APPS.values():
         if not desc or name not in desc[1]:
             errs.append(f"meta description missing {name}")
-    in404 = {t.split("/")[0] for t in internal_targets("404.html") if t not in ("", ".")}
-    if in404 != live:
-        errs.append(f"404.html policy links {sorted(in404)} != in-effect apps {sorted(live)}")
+    in404 = links_404()
+    if set(in404) != set(APPS):
+        errs.append(f"404.html policy links {sorted(in404)} != APPS {sorted(APPS)}")
+    for slug, texts in in404.items():
+        draft = f"{slug}/privacy/index.html" in DRAFTS
+        for text in texts:
+            if draft and DRAFT_LABEL not in text:
+                errs.append(f"404.html: draft {slug} button must end with {DRAFT_LABEL!r}")
+            if not draft and DRAFT_LABEL in text:
+                errs.append(f"404.html: in-effect {slug} button must not say {DRAFT_LABEL!r}")
     return errs
 
 
 def main():
     ok = True
     all_ph = {}
+    rerrs = check_registry()
+    if rerrs:
+        print("; ".join(rerrs) + "\n\nFAILED")
+        sys.exit(1)
     missing = [f for f in FILES if not os.path.exists(f)]
     if missing:
         print(f"MISSING files: {missing}\n\nFAILED")
@@ -340,7 +368,7 @@ def main():
     print(f"\nIndex cards / badges / 404 links: " + ("OK" if not ierrs else "; ".join(ierrs)))
     ok = ok and not ierrs
     derrs = check_drafts()
-    print(f"Draft isolation ({len(DRAFTS)} pages): " + ("OK" if not derrs else "; ".join(derrs)))
+    print(f"Draft markers ({len(DRAFTS)} pages): " + ("OK" if not derrs else "; ".join(derrs)))
     ok = ok and not derrs
     scanned, serrs = scan_secrets()
     print(f"Secret/internal-info scan ({scanned} files): " + ("OK" if not serrs else ""))

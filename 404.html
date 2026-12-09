@@ -42,10 +42,15 @@
     <p lang="ko">주소가 틀렸거나 페이지가 옮겨졌을 수 있습니다.</p>
   </div>
   <!-- 이 페이지는 어떤 깊이의 주소에서도 열리므로 /app-policies/ 절대 경로만 쓴다.
-       시행 중 방침만 링크한다(초안 금지). 목록의 "In effect" 앱과 같게 유지한다. -->
+       모든 앱 방침을 목록 카드와 같은 순서로 링크한다(#264). 초안은 문구 끝에 "(Draft · 초안)".
+       새 앱 추가·시행 전환 때 목록 카드와 같게 유지한다(어긋나면 tools/check_policies.py가 실패). -->
   <nav class="action-list" aria-label="Policies">
     <a class="primary" href="/app-policies/">All privacy policies / 전체 방침 목록</a>
     <a class="secondary" href="/app-policies/plain-focus/privacy/">Plain Focus Privacy Policy / 개인정보처리방침</a>
+    <a class="secondary" href="/app-policies/plain-interval/privacy/">Plain Interval Privacy Policy / 개인정보처리방침 (Draft · 초안)</a>
+    <a class="secondary" href="/app-policies/plain-cards/privacy/">Plain Cards Privacy Policy / 개인정보처리방침 (Draft · 초안)</a>
+    <a class="secondary" href="/app-policies/strike-log/privacy/">Strike Log Privacy Policy / 개인정보처리방침 (Draft · 초안)</a>
+    <a class="secondary" href="/app-policies/bounce-tower/privacy/">Bounce Tower Privacy Policy / 개인정보처리방침 (Draft · 초안)</a>
   </nav>
   <footer>
     Contact / 문의: <a href="mailto:dev.hojung@gmail.com">dev.hojung@gmail.com</a>
