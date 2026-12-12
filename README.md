@@ -9,11 +9,13 @@
 | Bounce Tower | `bounce-tower/privacy/index.html` | `https://dev-hojung.github.io/app-policies/bounce-tower/privacy/` |
 | Plain Focus | `plain-focus/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
 | Plain Interval | `plain-interval/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-interval/privacy/` |
-| Plain Cards | `plain-cards/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-cards/privacy/` (앱 상수는 `plain_cards` — 아래 전환 절차 0단계) |
+| Plain Cards | `plain-cards/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-cards/privacy/` (앱 상수도 하이픈으로 통일, #339) |
+| Plain Focus 지원 | `plain-focus/support/index.html` | `https://dev-hojung.github.io/app-policies/plain-focus/support/` (App Store 지원 URL, #339) |
+| Plain Interval 지원 | `plain-interval/support/index.html` | `https://dev-hojung.github.io/app-policies/plain-interval/support/` (App Store 지원 URL, #339) |
 | 404 | `404.html` | 없는 주소 전체 (GitHub Pages가 저장소 루트의 `404.html`을 보여 줌) |
 
 - **저장소 이름은 반드시 `app-policies`(하이픈).** Pages URL 경로가 저장소 이름을 따른다. 로컬 폴더명은 회사 규칙상 `app_policies`.
-  - 현재 로컬 `origin`은 `dev-hojung/app_policies`(밑줄)를 가리킨다. 그대로 올리면 URL이 `/app_policies/`가 되어 앱 상수·Play 등록 URL과 맞지 않는다. 올린 뒤 GitHub에서 저장소 이름을 `app-policies`로 바꾸고 Pages(main, `/`)를 켠다.
+  - 로컬 `origin`은 `https://github.com/dev-hojung/app-policies.git`(하이픈)이다(#339, 2026-12-11 `git remote -v` 확인). Pages도 `/app-policies/` 경로로 열린다(목록·방침 200 측정).
 
 ## 게시 상태 (#32, 2026-11-22)
 
@@ -25,6 +27,7 @@
 | `bounce-tower/privacy/` | 초안. `DRAFT` 배너와 `noindex` 적용. 목록·404에서 링크됨(초안 배지). 대표 확인 값(보관 기간·삭제 기한 등)을 채운 뒤 배너를 지우고 시행 중으로 전환한다 |
 | `strike-log/privacy/` | 초안 — **시행 전환 대기(#265)**. 앱은 이미 출시돼 앱·서버가 이 주소를 방침으로 연결함(아래 URL 표). 채운 값(#265 A단계): 운영자명 김호정/Hojung Kim, 문의 이메일·보호책임자, 삭제 처리 기한 7일(`strike_log_app/docs/account-deletion.md`와 같음). 남은 값 9곳: 시행일(영·한 4곳), Discord 문의 사본 보관 기간(3곳), 서버 국가·리전(2곳). 아래 "Strike Log 시행 전환 절차"로 전환 |
 | `plain-interval/privacy/` | 초안(#160, 2026-12-04). `DRAFT` 배너·`noindex` 적용, 목록·404에서 링크됨(초안 배지). 원문은 `hiit_interval_timer/docs/privacy_policy.md`(최종 수정 2026-11-25). 운영자명·보호책임자·연락처는 Plain Focus와 같은 값으로 채움(대표 확인). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaininterval.timer` 확정 전에는 시행 전환 금지 |
+| `plain-focus/support/`, `plain-interval/support/` | **게시 대기(#339, 2026-12-11 생성).** App Store 지원 URL용. 본문은 각 앱 `docs/app_store_listing.md` "지원 페이지 문안"을 그대로 옮기고, 이메일은 방침에 공개된 `dev.hojung@gmail.com`, 방침 링크는 `../privacy/`로 바꿨다. `noindex`·DRAFT 배너 없음, 날짜 줄 없음. 목록·404 카드에는 넣지 않음(카드 링크 규칙 유지). 문안은 iOS 기준("iOS Settings") — 이메일 최종 확정은 대표 |
 | `plain-cards/privacy/` | 초안(#259, 2026-12-09). `DRAFT` 배너·`noindex`, 목록·404에서 링크됨(초안 배지). 근거는 `plain_cards` 코드(sqflite 덱·카드, shared_preferences 설정, 광고 SDK만 네트워크 사용, 권한 INTERNET + 광고 SDK 권한). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaincards.app`·운영자/연락처 재사용·방침 경로 확정 전에는 시행 전환 금지 |
 
 - 운영자명(김호정 / Hojung Kim)과 연락처(dev.hojung@gmail.com)는 출시된 Strike Log 앱의 방침에 이미 공개된 값을 썼다.
@@ -45,7 +48,8 @@
 - 방침 페이지 공통 틀: 상단·하단 목록 링크, sticky `nav.lang`(#en·#ko), `scroll-margin-top`, 영어·한국어 날짜 줄과 두 날짜의 일치(`2026-11-22` = `2026년 11월 22일`)
 - 목록: 카드 순서, 배지 글자와 `DRAFTS` 일치, **`APPS`의 모든 카드**에 방침·삭제 링크 2개(카드 안 링크는 자기 앱 `<슬러그>/privacy/`만), `meta description`에 모든 앱
 - 404: 방침 링크 집합 = `APPS` 전체, 초안 버튼은 문구에 `(Draft · 초안)`이 있고 시행 중 버튼에는 없음
-- 등록 누락: 저장소의 `*/privacy/index.html` 폴더가 `APPS`에 없으면 실패. `DRAFTS` 항목이 `APPS` 방침이 아니면(오타) 실패
+- 지원 페이지(`SUPPORTS`, #339): 상단·하단 목록 링크, `nav.lang`(#en·#ko), `section#en`·`#ko`, `mailto:` 링크, 두 섹션 모두 `../privacy/` 링크, `noindex` 금지, `<대표 확정 …>`·`[대표 확인 필요: …]` 잔존 금지
+- 등록 누락: 저장소의 `*/privacy/index.html` 폴더가 `APPS`에 없으면 실패. `*/support/` 폴더가 `SUPPORTS`에 없으면 실패. `DRAFTS` 항목이 `APPS` 방침이 아니면(오타) 실패
 - 시행 중 페이지(목록·404·Plain Focus)에 `[대표 확인 필요: …]`가 남아 있으면 실패
 - 초안(Strike Log·Bounce Tower·Plain Interval·Plain Cards) 표시: `noindex`, `DRAFT` 배너. 시행 중 페이지에는 `noindex` 금지
 - 공개 금지 정보 스캔(`.git`·`.omc` 제외 전 파일): 회사 메일·도메인, 로컬 경로, 개인키, Google/GitHub/AWS 키, 웹훅, JWT, 실제 AdMob 단위 ID, 비밀번호 대입, 사설 IP, 금지 파일(.env·키스토어·key.properties·google-services.json)
@@ -62,7 +66,7 @@
 
 ## Plain Cards 시행 전환 절차 (#259, 대표 확정 후)
 
-0. **경로 확정과 앱 상수 정합.** 앱 상수 `plain_cards/lib/app_scope.dart` `AppInfo.privacyPolicyUrl` 기본값은 `…/app-policies/plain_cards/privacy`(밑줄), 이 사이트 폴더는 `plain-cards/`(하이픈)다. 그대로면 앱 링크가 404로 간다. 기획 추천은 하이픈 통일(앱 상수를 `…/plain-cards/privacy/`로 변경, Plain Cards 출시 준비 업무에서 처리). 밑줄을 고르면 이 폴더 이름과 점검 도구 `APPS`·`DRAFTS`를 함께 바꾼다.
+0. ~~경로 확정과 앱 상수 정합~~ **완료(#339, 2026-12-11).** 앱 상수 `plain_cards/lib/app_scope.dart` `AppInfo.privacyPolicyUrl` 기본값을 `…/app-policies/plain-cards/privacy/`(하이픈, 끝 `/`)로 바꿨다. 예전 밑줄 주소는 404였다(측정). 남은 일: `plain_cards/README.md`·`plain_cards/lib/core/README.md`의 예전 주소 표기 정리(Plain Cards 출시 준비 업무).
 1. 대표 확정: 패키지명 `com.plaincards.app`, 운영자·보호책임자·연락처(다른 앱과 같은 값 사용 여부), 대상 연령(Play 설정 13세 이상), 시행일.
 2. 시행일 채우기: 영어 meta 줄과 한국어 섹션 meta 줄 둘 다(같은 날). 앱 코드가 바뀌었으면 3·6항(저장 정보·권한)을 코드와 다시 대조하고 "최종 수정일"을 갱신한다.
 3. 페이지에서 `DRAFT` 배너 줄과 `<meta name="robots" content="noindex">` 삭제.
@@ -95,7 +99,7 @@
 | 앱 | 앱 안 링크 | 현재 쓰는 웹 URL | 비고 |
 |---|---|---|---|
 | Plain Focus | `AppInfo.privacyPolicyUrl` = `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` | 위와 같음 | 이 저장소가 원본 |
-| Plain Cards | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/plain_cards/privacy` (밑줄) | 없음(미게시) | 이 저장소 폴더는 `plain-cards`. 경로 통일은 대표 결정 (#259) |
+| Plain Cards | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/plain-cards/privacy/` (#339 하이픈 통일) | 위와 같음(초안, 200) | 앱 변경은 커밋·빌드 전까지 미반영 |
 | Strike Log | `LegalUrls.privacyPolicy` = `https://dev-hojung.github.io/app-policies/strike-log/privacy/` (#132, `lib/core/constants/legal_urls.dart`). 서버 `GET /privacy`도 `PRIVACY_POLICY_REDIRECT=true`일 때 같은 주소로 리다이렉트 | 옛 방침 `https://dev-hojung.github.io/strike_log_app/privacy` (`strike_log_app/docs/`, 시행일 2026-05-22) | 앱이 이미 이 저장소 주소를 씀 → 시행 전환 필요(#265). Play Console URL 교체·옛 방침 정리는 대표 작업 |
 | Bounce Tower | 없음 (Flutter·WebView 코드에 방침 URL 없음) | `https://dev-hojung.github.io/bounce_tower/privacy`, `/delete-account` (`bounce_tower/docs/`) | 이 저장소 페이지는 초안. 교체 여부는 대표 결정 |
 

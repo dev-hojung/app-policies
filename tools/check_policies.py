@@ -10,6 +10,10 @@ match DRAFTS, every app in APPS has a card with policy + delete links and a
 404 button (drafts marked "Draft · 초안"), every `<slug>/privacy/` folder on
 disk is registered in APPS, draft markers (noindex + DRAFT banner), 404 page
 rules, no "(추정)" left, secret scan, and lists remaining placeholders.
+Support pages (SUPPORTS, #339): same common checks + header/footer/nav,
+section#en/#ko, a mailto link, a working ../privacy/ link, no noindex and no
+"<대표 확정" / "[대표 확인 필요: …]" left; every `<slug>/support/` folder on
+disk must be registered in SUPPORTS.
 
 Adding a new app: register it in APPS (and DRAFTS while not in effect). Any
 missing card, link or 404 button then makes this check fail (#264).
@@ -32,7 +36,9 @@ APPS = {
 # Play Console "data deletion" anchor per app (EN; KO adds "-ko").
 DELETE_ANCHOR = {"strike-log": "delete-account"}
 POLICIES = [f"{slug}/privacy/index.html" for slug in APPS]
-FILES = ["index.html", "404.html"] + POLICIES
+# Store "support URL" pages (#339). Not linked from index/404 cards.
+SUPPORTS = ["plain-focus/support/index.html", "plain-interval/support/index.html"]
+FILES = ["index.html", "404.html"] + POLICIES + SUPPORTS
 PLACEHOLDER = re.compile(r"\[대표 확인 필요: [^\]]+\]")
 # Pages that are published but not yet in effect: must carry noindex + DRAFT
 # banner. They ARE linked from the index and 404 pages, marked "Draft · 초안" (#264).
@@ -175,6 +181,10 @@ def check(path):
         if p.h2["en"] != p.h2["ko"]:
             errs.append(f"EN/KO section count differs {p.h2}")
         errs += check_header(path, src)
+    if path in SUPPORTS:
+        if p.h2["en"] != p.h2["ko"]:
+            errs.append(f"EN/KO section count differs {p.h2}")
+        errs += check_support(path, src, p)
     if path == "404.html" and NOINDEX not in src:
         errs.append("404.html: missing noindex")
     return p, errs, PLACEHOLDER.findall(src)
@@ -226,6 +236,34 @@ def check_header(path, src):
     return errs
 
 
+def check_support(path, src, p):
+    """Support pages: common header/footer, contact mail, policy link (#339)."""
+    errs = []
+    h1 = src.find("<h1")
+    en_start = src.find('<section id="en"')
+    ko_start = src.find('<section id="ko"')
+    if min(h1, en_start, ko_start) < 0:
+        return ["missing <h1>, section#en or section#ko"]
+    if '<p class="crumb"><a href="../../">' not in src[:h1]:
+        errs.append("missing top '← All policies' link above <h1>")
+    if not re.search(r'<footer><a href="\.\./\.\./">', src[ko_start:]):
+        errs.append("missing bottom '← All policies' link in footer")
+    nav = re.search(r'<nav class="lang"[^>]*>(.*?)</nav>', src[:en_start], re.S)
+    if not nav or 'href="#en"' not in nav[1] or 'href="#ko"' not in nav[1]:
+        errs.append("missing nav.lang with #en and #ko before section#en")
+    hrefs = [h for h, _ in p.hrefs]
+    if not any(h.startswith("mailto:") for h in hrefs):
+        errs.append("missing mailto: contact link")
+    for lang, part in (("en", src[en_start:ko_start]), ("ko", src[ko_start:])):
+        if 'href="../privacy/"' not in part:
+            errs.append(f"section#{lang}: missing ../privacy/ link")
+    if NOINDEX in src:
+        errs.append("support page must not be noindex")
+    if "<대표 확정" in src or "&lt;대표 확정" in src:
+        errs.append("'<대표 확정 …>' placeholder left")
+    return errs
+
+
 def scan_secrets():
     """Scan every file that would be published (everything except SKIP_DIRS)."""
     errs, scanned = [], 0
@@ -268,13 +306,15 @@ def check_drafts():
 
 
 def check_registry():
-    """Every `<slug>/privacy/index.html` on disk must be registered in APPS."""
+    """Every `<slug>/privacy/` and `<slug>/support/` page on disk is registered."""
     errs = []
     for name in sorted(os.listdir(".")):
         if name in SKIP_DIRS or not os.path.isdir(name):
             continue
         if os.path.isfile(os.path.join(name, "privacy", "index.html")) and name not in APPS:
             errs.append(f"unregistered policy folder {name}/ (add to APPS)")
+        if os.path.isdir(os.path.join(name, "support")) and f"{name}/support/index.html" not in SUPPORTS:
+            errs.append(f"unregistered support folder {name}/support/ (add to SUPPORTS)")
     return errs
 
 

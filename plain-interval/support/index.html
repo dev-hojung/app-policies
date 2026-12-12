@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Interval Support</title>
+<meta name="description" content="Support and contact for the Plain Interval HIIT and Tabata interval timer.">
+<style>
+  :root { --fg:#1d1f23; --muted:#5c6370; --line:#e3e6eb; --bg:#ffffff; --card:#f6f7f9; --accent:#1f5fd6;
+          --draft-bg:#fef7e0; --draft-fg:#6b4400; --draft-border:#e8c56b;
+          --page-px:16px; --sticky-h:65px; --scroll-offset:80px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8eaed; --muted:#a0a7b4; --line:#30343b; --bg:#15171a; --card:#1e2125; --accent:#7aa7ff;
+            --draft-bg:#2b2310; --draft-fg:#f5cf7a; --draft-border:#614b1c; }
+  }
+  @media (min-width: 600px) { :root { --page-px:20px; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; overflow-wrap:anywhere; }
+  main { max-width:760px; margin:0 auto; padding:16px var(--page-px) 48px; }
+  h1 { font-size:1.6rem; line-height:1.3; margin:0 0 6px; }
+  h2 { font-size:1.2rem; margin:36px 0 8px; padding-top:8px; border-top:1px solid var(--line); }
+  .meta { color:var(--muted); font-size:.92rem; margin:0 0 14px; }
+  .crumb { margin:0 0 4px; }
+  .crumb a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font-size:.9375rem; font-weight:500; }
+  /* EN/KO bar stays on screen while scrolling (CSS only, no JS). Height = --sticky-h. */
+  nav.lang { position:sticky; top:0; z-index:10; display:flex; gap:8px; flex-wrap:wrap; margin:0 calc(var(--page-px) * -1) 12px; padding:10px var(--page-px); background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.lang a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--line); border-radius:999px; text-decoration:none; background:var(--card); font-weight:500; }
+  /* Anchors (#en, #ko, #delete-data, #delete-account) are not hidden under the sticky bar. */
+  section[id], h2[id], h3[id] { scroll-margin-top:var(--scroll-offset); }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+  .langhead { font-size:1.35rem; margin:40px 0 0; }
+  a { color:var(--accent); }
+  ul { padding-left:1.2em; }
+  li { margin:4px 0; }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 12px; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; min-width:520px; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:var(--card); }
+  tr:last-child td { border-bottom:0; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:12px 0; }
+  .box.draft { background:var(--draft-bg); color:var(--draft-fg); border-color:var(--draft-border); border-left:3px solid var(--draft-border); }
+  footer { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="crumb"><a href="../../">← All policies / 전체 방침 목록</a></p>
+  <h1>Plain Interval — Support</h1>
+  <nav class="lang" aria-label="Language">
+    <a href="#en">English</a>
+    <a href="#ko" lang="ko">한국어</a>
+  </nav>
+
+  <!-- ============================ ENGLISH ============================ -->
+  <section id="en" lang="en">
+    <h2 class="langhead">English</h2>
+    <p>Questions, bug reports, or feature ideas? Email us at <a href="mailto:dev.hojung@gmail.com">dev.hojung@gmail.com</a>.<br>
+    Please include your device model, iOS version, and app version.</p>
+
+    <h2>Common questions</h2>
+    <ul>
+      <li>I don't hear the cues: check that your device is not on silent and that voice cues and beeps are on in the app settings.</li>
+      <li>My workout-end alert did not appear: allow notifications for Plain Interval in iOS Settings &gt; Notifications.</li>
+      <li>Where is my data? Your presets and workout records are stored only on your device. Deleting the app deletes them.</li>
+      <li>Privacy policy: <a href="../privacy/">Plain Interval Privacy Policy</a></li>
+    </ul>
+  </section>
+
+  <!-- ============================ 한국어 ============================ -->
+  <section id="ko" lang="ko">
+    <h2 class="langhead">한국어</h2>
+    <p><strong>Plain Interval — 고객 지원</strong></p>
+    <p>문의, 오류 신고, 기능 제안은 <a href="mailto:dev.hojung@gmail.com">dev.hojung@gmail.com</a>로 보내 주세요.<br>
+    기기 모델, iOS 버전, 앱 버전을 함께 적어 주시면 빠르게 확인할 수 있습니다.</p>
+
+    <h2>자주 묻는 질문</h2>
+    <ul>
+      <li>안내 소리가 들리지 않아요: 기기가 무음 모드가 아닌지, 앱 설정에서 음성 안내·비프가 켜져 있는지 확인해 주세요.</li>
+      <li>운동 종료 알림이 오지 않아요: iOS 설정 &gt; 알림에서 Plain Interval 알림을 허용해 주세요.</li>
+      <li>기록은 어디에 저장되나요? 프리셋과 운동 기록은 기기 안에만 저장되며, 앱을 삭제하면 함께 삭제됩니다.</li>
+      <li>개인정보처리방침: <a href="../privacy/">Plain Interval 개인정보처리방침</a></li>
+    </ul>
+  </section>
+
+  <footer><a href="../../">← All policies / 전체 방침 목록</a></footer>
+</main>
+</body>
+</html>
