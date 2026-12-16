@@ -20,16 +20,18 @@
 
 ## 게시 상태 (#32, 2026-11-22)
 
+> 대표 결정(2026-12-16): 시행일 = 이 저장소(GitHub)에 처음 올린 날. 초안으로 게시하지 않고 올리는 즉시 시행 중으로 표시한다. 새 앱도 첫 게시와 함께 시행 중으로 올린다.
+
 | 페이지 | 상태 |
 |---|---|
 | `index.html` | 게시 가능. 카드 6개(#410 Calm Pour Sort 추가), 상태 배지(`In effect · 시행 중` / `Draft · 초안`). **모든 카드에 방침·데이터 삭제 링크 2개** (#264). 초안도 목록에서 열린다 |
 | `404.html` | 게시 가능 (#259). `noindex`. 링크는 `/app-policies/` 절대 경로만(어느 깊이의 주소에서도 열리므로). 모든 앱 방침 링크, 초안 버튼은 문구 끝에 `(Draft · 초안)` (#264) |
 | `plain-focus/privacy/` | **게시 가능.** 운영자명·연락처·시행일 채움(2026-11-22). Play Console 등록 URL: `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
-| `bounce-tower/privacy/` | 초안. `DRAFT` 배너와 `noindex` 적용. 목록·404에서 링크됨(초안 배지). 대표 확인 값(보관 기간·삭제 기한 등)을 채운 뒤 배너를 지우고 시행 중으로 전환한다 |
-| `strike-log/privacy/` | 초안 — **시행 전환 대기(#265)**. 앱은 이미 출시돼 앱·서버가 이 주소를 방침으로 연결함(아래 URL 표). 채운 값(#265 A단계): 운영자명 김호정/Hojung Kim, 문의 이메일·보호책임자, 삭제 처리 기한 7일(`strike_log_app/docs/account-deletion.md`와 같음). 남은 값 9곳: 시행일(영·한 4곳), Discord 문의 사본 보관 기간(3곳), 서버 국가·리전(2곳). 아래 "Strike Log 시행 전환 절차"로 전환 |
-| `plain-interval/privacy/` | 초안(#160, 2026-12-04). `DRAFT` 배너·`noindex` 적용, 목록·404에서 링크됨(초안 배지). 원문은 `hiit_interval_timer/docs/privacy_policy.md`(최종 수정 2026-11-25). 운영자명·보호책임자·연락처는 Plain Focus와 같은 값으로 채움(대표 확인). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaininterval.timer` 확정 전에는 시행 전환 금지 |
+| `bounce-tower/privacy/` | **시행 중(2026-12-16 전환).** 시행일 2026-11-21(처음 게시일). 운영자·보호책임자 김호정 / Hojung Kim, 연락처 dev.hojung@gmail.com, 삭제 처리 기한 7일, Analytics 보관 기간 2개월(GA4 기본값 — Firebase 콘솔 설정을 바꾸면 이 값도 고친다) |
+| `strike-log/privacy/` | **시행 중(2026-12-16 전환, #265).** 시행일 2026-12-12(#358 대표 결정). 운영자명 김호정/Hojung Kim, 삭제 처리 기한 7일, Discord 문의 사본 보관 90일, 서버 리전 미국 서부(Railway US West). 대표 작업: 서버 `PRIVACY_POLICY_REDIRECT=true`, Play Console URL 교체 |
+| `plain-interval/privacy/` | **시행 중(2026-12-16 전환, #160).** 시행일 2026-12-04(처음 게시일). 원문 `hiit_interval_timer/docs/privacy_policy.md`(시행일 같이 채움, 최종 수정 2026-11-25) |
 | `plain-focus/support/`, `plain-interval/support/` | **게시 대기(#339, 2026-12-11 생성).** App Store 지원 URL용. 본문은 각 앱 `docs/app_store_listing.md` "지원 페이지 문안"을 그대로 옮기고, 이메일은 방침에 공개된 `dev.hojung@gmail.com`, 방침 링크는 `../privacy/`로 바꿨다. `noindex`·DRAFT 배너 없음, 날짜 줄 없음. 목록·404 카드에는 넣지 않음(카드 링크 규칙 유지). 문안은 iOS 기준("iOS Settings") — 이메일 최종 확정은 대표 |
-| `plain-cards/privacy/` | 초안(#259, 2026-12-09). `DRAFT` 배너·`noindex`, 목록·404에서 링크됨(초안 배지). 근거는 `plain_cards` 코드(sqflite 덱·카드, shared_preferences 설정, 광고 SDK만 네트워크 사용, 권한 INTERNET + 광고 SDK 권한). 남은 값: 시행일(영·한 2곳). 패키지명 `com.plaincards.app`·운영자/연락처 재사용·방침 경로 확정 전에는 시행 전환 금지 |
+| `plain-cards/privacy/` | **시행 중(2026-12-16 전환, #259).** 시행일 2026-12-09(처음 게시일). 근거는 `plain_cards` 코드(sqflite 덱·카드, shared_preferences 설정, 광고 SDK만 네트워크 사용) |
 | `calm-pour-sort/privacy/` | **시행 중(#413, 시행일 2026-12-16 — 게시일과 다르면 대표 게시 전 날짜 2곳 수정).** #410 초안을 시행 전환: `DRAFT` 배너·`noindex` 삭제, 목록·404 시행 중 묶음. 근거는 `calm_pour_sort` 코드(shared_preferences 키 13개 `lib/core/storage/prefs_keys.dart` — #411에서 최소 이동 기록·효과음·기기 안 계측 로그 2개 추가, 광고 SDK만 네트워크 사용, 플레이 화면 광고 요청 0건, 전면은 6레벨부터·첫 세션 제외·3분 간격)와 병합 매니페스트 권한 9줄. 원문은 `calm_pour_sort/docs/privacy_policy.md`, Play Data safety 답변은 `calm_pour_sort/docs/data_safety.md`. 앱 이름(가칭)·패키지 `com.calmpoursort.app`·운영자/연락처·시행일은 제안값으로 채움(대표 확인 필요, #413 보고서) |
 
 - 운영자명(김호정 / Hojung Kim)과 연락처(dev.hojung@gmail.com)는 출시된 Strike Log 앱의 방침에 이미 공개된 값을 썼다.
@@ -52,8 +54,8 @@
 - 404: 방침 링크 집합 = `APPS` 전체, 초안 버튼은 문구에 `(Draft · 초안)`이 있고 시행 중 버튼에는 없음
 - 지원 페이지(`SUPPORTS`, #339): 상단·하단 목록 링크, `nav.lang`(#en·#ko), `section#en`·`#ko`, `mailto:` 링크, 두 섹션 모두 `../privacy/` 링크, `noindex` 금지, `<대표 확정 …>`·`[대표 확인 필요: …]` 잔존 금지
 - 등록 누락: 저장소의 `*/privacy/index.html` 폴더가 `APPS`에 없으면 실패. `*/support/` 폴더가 `SUPPORTS`에 없으면 실패. `DRAFTS` 항목이 `APPS` 방침이 아니면(오타) 실패
-- 시행 중 페이지(목록·404·Plain Focus)에 `[대표 확인 필요: …]`가 남아 있으면 실패
-- 초안(Strike Log·Bounce Tower·Plain Interval·Plain Cards) 표시: `noindex`, `DRAFT` 배너. 시행 중 페이지에는 `noindex` 금지
+- 시행 중 페이지(목록·404·모든 앱 방침)에 `[대표 확인 필요: …]`가 남아 있으면 실패
+- 초안(현재 없음 — 게시 = 시행) 표시: `noindex`, `DRAFT` 배너. 시행 중 페이지에는 `noindex` 금지
 - 앱 상수 정합(#410): 옆 폴더에 앱 코드가 있으면(`../<앱 폴더>/…`, 목록은 `APP_URL_SOURCES`) 앱의 방침 URL 상수에 들어 있는 슬러그가 이 저장소 폴더와 같은지 본다. 시행 중 앱이 다르면 실패하고, 초안 앱이 다르면 `WARN`(통과)이다. `--strict`로 실행하면 초안도 실패한다. 앱 코드가 없으면 `skipped`로 처리한다
 - 공개 금지 정보 스캔(`.git`·`.omc` 제외 전 파일): 회사 메일·도메인, 로컬 경로, 개인키, Google/GitHub/AWS 키, 웹훅, JWT, 실제 AdMob 단위 ID, 비밀번호 대입, 사설 IP, 금지 파일(.env·키스토어·key.properties·google-services.json)
 

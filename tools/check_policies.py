@@ -48,12 +48,7 @@ FILES = ["index.html", "404.html"] + POLICIES + SUPPORTS
 PLACEHOLDER = re.compile(r"\[대표 확인 필요: [^\]]+\]")
 # Pages that are published but not yet in effect: must carry noindex + DRAFT
 # banner. They ARE linked from the index and 404 pages, marked "Draft · 초안" (#264).
-DRAFTS = [
-    "strike-log/privacy/index.html",
-    "bounce-tower/privacy/index.html",
-    "plain-interval/privacy/index.html",
-    "plain-cards/privacy/index.html",
-]
+DRAFTS: list[str] = []  # 대표 결정 2026-12-16: 게시 = 시행, 초안 게시 없음
 BADGE = {
     "live": ("badge-live", "In effect · 시행 중"),
     "draft": ("badge-soon", "Draft · 초안"),
