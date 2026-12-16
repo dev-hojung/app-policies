@@ -14,6 +14,11 @@ Support pages (SUPPORTS, #339): same common checks + header/footer/nav,
 section#en/#ko, a mailto link, a working ../privacy/ link, no noindex and no
 "<대표 확정" / "[대표 확인 필요: …]" left; every `<slug>/support/` folder on
 disk must be registered in SUPPORTS.
+App policy URL constants (#410): each app's in-app policy URL (sibling app
+checkout, see APP_URL_SOURCES) must use the same slug as its folder here.
+In-effect app mismatch fails; draft mismatch warns, and fails with --strict:
+
+    python3 tools/check_policies.py --strict   # before switching a draft live
 
 Adding a new app: register it in APPS (and DRAFTS while not in effect). Any
 missing card, link or 404 button then makes this check fail (#264).
@@ -32,6 +37,7 @@ APPS = {
     "plain-cards": "Plain Cards",
     "strike-log": "Strike Log",
     "bounce-tower": "Bounce Tower",
+    "calm-pour-sort": "Calm Pour Sort",
 }
 # Play Console "data deletion" anchor per app (EN; KO adds "-ko").
 DELETE_ANCHOR = {"strike-log": "delete-account"}
@@ -68,6 +74,20 @@ SECRET_PATTERNS = {
     "password assignment": re.compile(r"(?i)(password|passwd|secret|token)\s*[:=]\s*['\"][^'\"]{6,}"),
     "private IP": re.compile(r"\b(?:10|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}"),
 }
+# App-side policy URL constants (#410). Read from the sibling app checkouts
+# (`../<app folder>/...`) when they exist; skipped when the app is not on disk
+# (e.g. CI with only this repo). The slug in the app constant must match the
+# folder here, or the in-app "Privacy policy" link lands on a 404.
+# Mismatch: FAILED for in-effect apps, WARN for drafts (FAILED with --strict,
+# which is run before switching a draft to in effect).
+APP_URL_SOURCES = {
+    "plain-focus": "pomodoro_focus_timer/lib/app_scope.dart",
+    "plain-interval": "hiit_interval_timer/lib/app_scope.dart",
+    "plain-cards": "plain_cards/lib/app_scope.dart",
+    "strike-log": "strike_log_app/lib/core/constants/legal_urls.dart",
+    "calm-pour-sort": "calm_pour_sort/lib/app_scope.dart",
+}
+APP_URL = re.compile(r"dev-hojung\.github\.io/app-policies/([A-Za-z0-9_\-]+)/privacy")
 SKIP_DIRS = {".git", ".omc", "__pycache__"}
 FORBIDDEN_FILES = re.compile(r"(\.env|\.jks|\.keystore|key\.properties|google-services\.json|GoogleService-Info\.plist)$")
 NOINDEX = '<meta name="robots" content="noindex">'
@@ -384,7 +404,42 @@ def check_index():
     return errs
 
 
+def check_app_urls(strict=False):
+    """Compare each app's policy URL constant with the folder slug here.
+
+    Returns (lines, errors, warnings). Apps not checked out next to this repo
+    are reported as "skipped" and never fail.
+    """
+    base = os.path.dirname(os.path.abspath(os.getcwd()))
+    lines, errs, warns = [], [], []
+    for slug, rel in APP_URL_SOURCES.items():
+        path = os.path.join(base, rel)
+        if not os.path.exists(path):
+            lines.append(f"{slug}: skipped (app source not on disk)")
+            continue
+        with open(path, encoding="utf-8") as fh:
+            found = sorted(set(APP_URL.findall(fh.read())))
+        if not found:
+            lines.append(f"{slug}: skipped (no policy URL constant in {rel})")
+            continue
+        bad = [s for s in found if s != slug]
+        if not bad:
+            lines.append(f"{slug}: OK")
+            continue
+        msg = (f"{slug}: app constant in {rel} points to app-policies/{bad[0]}/privacy"
+               f" but the page is {slug}/privacy/ (in-app link would 404)")
+        is_draft = f"{slug}/privacy/index.html" in DRAFTS
+        if is_draft and not strict:
+            warns.append(msg)
+            lines.append(f"{slug}: WARN (draft)")
+        else:
+            errs.append(msg)
+            lines.append(f"{slug}: MISMATCH")
+    return lines, errs, warns
+
+
 def main():
+    strict = "--strict" in sys.argv[1:]
     ok = True
     all_ph = {}
     rerrs = check_registry()
@@ -415,6 +470,16 @@ def main():
     for e in serrs:
         print(f"  - {e}")
     ok = ok and not serrs
+    alines, aerrs, awarns = check_app_urls(strict)
+    print("App policy URL constants" + (" (--strict)" if strict else "") + ": "
+          + ("OK" if not aerrs and not awarns else ("FAILED" if aerrs else "WARN")))
+    for line in alines:
+        print(f"  {line}")
+    for e in aerrs:
+        print(f"  - ERROR {e}")
+    for w in awarns:
+        print(f"  - WARN {w}")
+    ok = ok and not aerrs
     print("\nPlaceholders to fill before publishing (draft pages only):")
     for k, v in sorted(all_ph.items()):
         print(f"  {v:3d}  {k}")
