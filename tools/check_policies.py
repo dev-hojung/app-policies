@@ -14,6 +14,11 @@ Support pages (SUPPORTS, #339): same common checks + header/footer/nav,
 section#en/#ko, a mailto link, a working ../privacy/ link, no noindex and no
 "<대표 확정" / "[대표 확인 필요: …]" left; every `<slug>/support/` folder on
 disk must be registered in SUPPORTS.
+Terms pages (TERMS, #452): same common header/footer/nav and EN/KO date lines
+as policy pages, section#en/#ko with equal h2 counts, a working ../privacy/
+link in both sections, a mailto link, no noindex; every `<slug>/terms/` folder
+on disk must be registered in TERMS, the app's index card must link it, and
+the app's terms URL constant must use the same slug.
 App policy URL constants (#410): each app's in-app policy URL (sibling app
 checkout, see APP_URL_SOURCES) must use the same slug as its folder here.
 In-effect app mismatch fails; draft mismatch warns, and fails with --strict:
@@ -38,13 +43,16 @@ APPS = {
     "strike-log": "Strike Log",
     "bounce-tower": "Bounce Tower",
     "calm-pour-sort": "Calm Pour Sort",
+    "today-budget": "Today Budget",
 }
 # Play Console "data deletion" anchor per app (EN; KO adds "-ko").
 DELETE_ANCHOR = {"strike-log": "delete-account"}
 POLICIES = [f"{slug}/privacy/index.html" for slug in APPS]
 # Store "support URL" pages (#339). Not linked from index/404 cards.
 SUPPORTS = ["plain-focus/support/index.html", "plain-interval/support/index.html"]
-FILES = ["index.html", "404.html"] + POLICIES + SUPPORTS
+# Terms of use pages (#452). Linked from the app's index card (not from 404).
+TERMS = ["today-budget/terms/index.html"]
+FILES = ["index.html", "404.html"] + POLICIES + SUPPORTS + TERMS
 PLACEHOLDER = re.compile(r"\[대표 확인 필요: [^\]]+\]")
 # Pages that are published but not yet in effect: must carry noindex + DRAFT
 # banner. They ARE linked from the index and 404 pages, marked "Draft · 초안" (#264).
@@ -81,8 +89,10 @@ APP_URL_SOURCES = {
     "plain-cards": "plain_cards/lib/app_scope.dart",
     "strike-log": "strike_log_app/lib/core/constants/legal_urls.dart",
     "calm-pour-sort": "calm_pour_sort/lib/app_scope.dart",
+    "today-budget": "daily_budget_tracker/lib/app_scope.dart",
 }
 APP_URL = re.compile(r"dev-hojung\.github\.io/app-policies/([A-Za-z0-9_\-]+)/privacy")
+APP_TERMS_URL = re.compile(r"dev-hojung\.github\.io/app-policies/([A-Za-z0-9_\-]+)/terms")
 SKIP_DIRS = {".git", ".omc", "__pycache__"}
 FORBIDDEN_FILES = re.compile(r"(\.env|\.jks|\.keystore|key\.properties|google-services\.json|GoogleService-Info\.plist)$")
 NOINDEX = '<meta name="robots" content="noindex">'
@@ -200,6 +210,10 @@ def check(path):
         if p.h2["en"] != p.h2["ko"]:
             errs.append(f"EN/KO section count differs {p.h2}")
         errs += check_support(path, src, p)
+    if path in TERMS:
+        if p.h2["en"] != p.h2["ko"]:
+            errs.append(f"EN/KO section count differs {p.h2}")
+        errs += check_terms(path, src, p)
     if path == "404.html" and NOINDEX not in src:
         errs.append("404.html: missing noindex")
     return p, errs, PLACEHOLDER.findall(src)
@@ -279,6 +293,33 @@ def check_support(path, src, p):
     return errs
 
 
+def terms_slugs():
+    """App slugs that have a terms page."""
+    return [f.split("/")[0] for f in TERMS]
+
+
+def check_terms(path, src, p):
+    """Terms pages (#452): policy-page header + date lines, policy link, contact."""
+    errs = check_header(path, src)
+    en_start = src.find('<section id="en"')
+    ko_start = src.find('<section id="ko"')
+    if min(en_start, ko_start) < 0:
+        return errs
+    hrefs = [h for h, _ in p.hrefs]
+    if not any(h.startswith("mailto:") for h in hrefs):
+        errs.append("missing mailto: contact link")
+    for lang, part in (("en", src[en_start:ko_start]), ("ko", src[ko_start:])):
+        if 'href="../privacy/"' not in part:
+            errs.append(f"section#{lang}: missing ../privacy/ link")
+    if NOINDEX in src:
+        errs.append("terms page must not be noindex")
+    if "DRAFT" in src:
+        errs.append("terms page must not carry a DRAFT banner (게시 = 시행)")
+    if "<대표 확정" in src or "&lt;대표 확정" in src:
+        errs.append("'<대표 확정 …>' placeholder left")
+    return errs
+
+
 def scan_secrets():
     """Scan every file that would be published (everything except SKIP_DIRS)."""
     errs, scanned = [], 0
@@ -330,6 +371,11 @@ def check_registry():
             errs.append(f"unregistered policy folder {name}/ (add to APPS)")
         if os.path.isdir(os.path.join(name, "support")) and f"{name}/support/index.html" not in SUPPORTS:
             errs.append(f"unregistered support folder {name}/support/ (add to SUPPORTS)")
+        if os.path.isdir(os.path.join(name, "terms")) and f"{name}/terms/index.html" not in TERMS:
+            errs.append(f"unregistered terms folder {name}/terms/ (add to TERMS)")
+    for f in TERMS:
+        if f.split("/")[0] not in APPS:
+            errs.append(f"TERMS entry {f} belongs to no APPS app (typo?)")
     return errs
 
 
@@ -376,9 +422,13 @@ def check_index():
         for need in (f'href="{slug}/privacy/"', f'href="{slug}/privacy/#{anchor}"'):
             if need not in body:
                 errs.append(f"app-{slug}: card missing {need}")
+        has_terms = slug in terms_slugs()
+        if has_terms and f'href="{slug}/terms/"' not in body:
+            errs.append(f'app-{slug}: card missing href="{slug}/terms/" (app has a terms page)')
+        allowed = (f"{slug}/privacy/",) + ((f"{slug}/terms/",) if has_terms else ())
         for href in re.findall(r'href="([^"]*)"', body):
-            if not href.startswith(f"{slug}/privacy/"):
-                errs.append(f"app-{slug}: card links another page {href!r} (must start with {slug}/privacy/)")
+            if not href.startswith(allowed):
+                errs.append(f"app-{slug}: card links another page {href!r} (must start with {' or '.join(allowed)})")
     missing = set(APPS) - set(order)
     if missing:
         errs.append(f"missing cards {sorted(missing)}")
@@ -413,7 +463,20 @@ def check_app_urls(strict=False):
             lines.append(f"{slug}: skipped (app source not on disk)")
             continue
         with open(path, encoding="utf-8") as fh:
-            found = sorted(set(APP_URL.findall(fh.read())))
+            text = fh.read()
+        found = sorted(set(APP_URL.findall(text)))
+        if slug in terms_slugs():
+            # #452: the in-app "Terms of use" link must hit the same folder.
+            tfound = sorted(set(APP_TERMS_URL.findall(text)))
+            if not tfound:
+                errs.append(f"{slug}: no terms URL constant in {rel} but {slug}/terms/ exists")
+                lines.append(f"{slug}: terms MISSING")
+            elif any(t != slug for t in tfound):
+                errs.append(f"{slug}: app terms constant in {rel} points to app-policies/"
+                            f"{[t for t in tfound if t != slug][0]}/terms but the page is {slug}/terms/")
+                lines.append(f"{slug}: terms MISMATCH")
+            else:
+                lines.append(f"{slug}: terms OK")
         if not found:
             lines.append(f"{slug}: skipped (no policy URL constant in {rel})")
             continue

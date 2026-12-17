@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today Budget Privacy Policy</title>
+<meta name="description" content="Privacy policy for Today Budget (com.todaybudget.tracker): your expenses stay on your device, no login or bank link, and how to delete your data.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Today Budget Privacy Policy / 개인정보처리방침">
+<meta property="og:description" content="Your expenses stay on your device. No login, no bank link. What the ad SDK collects and how to delete your data.">
+<meta property="og:url" content="https://dev-hojung.github.io/app-policies/today-budget/privacy/">
+<meta name="twitter:card" content="summary">
+<style>
+  :root { --fg:#1d1f23; --muted:#5c6370; --line:#e3e6eb; --bg:#ffffff; --card:#f6f7f9; --accent:#1f5fd6;
+          --page-px:16px; --sticky-h:65px; --scroll-offset:80px; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg:#e8eaed; --muted:#a0a7b4; --line:#30343b; --bg:#15171a; --card:#1e2125; --accent:#7aa7ff; }
+  }
+  @media (min-width: 600px) { :root { --page-px:20px; } }
+  * { box-sizing: border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; overflow-wrap:anywhere; }
+  main { max-width:760px; margin:0 auto; padding:16px var(--page-px) 48px; }
+  h1 { font-size:1.6rem; line-height:1.3; margin:0 0 6px; }
+  h2 { font-size:1.2rem; margin:36px 0 8px; padding-top:8px; border-top:1px solid var(--line); }
+  h3 { font-size:1.05rem; margin:20px 0 6px; }
+  .meta { color:var(--muted); font-size:.92rem; margin:0 0 14px; }
+  .crumb { margin:0 0 4px; }
+  .crumb a { display:inline-flex; align-items:center; min-height:44px; text-decoration:none; font-size:.9375rem; font-weight:500; }
+  /* EN/KO bar stays on screen while scrolling (CSS only, no JS). Height = --sticky-h. */
+  nav.lang { position:sticky; top:0; z-index:10; display:flex; gap:8px; flex-wrap:wrap; margin:0 calc(var(--page-px) * -1) 12px; padding:10px var(--page-px); background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.lang a { display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--line); border-radius:999px; text-decoration:none; background:var(--card); font-weight:500; }
+  /* Anchors (#en, #ko, #delete-data) are not hidden under the sticky bar. */
+  section[id], h2[id], h3[id] { scroll-margin-top:var(--scroll-offset); }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; border-radius:6px; }
+  .langhead { font-size:1.35rem; margin:40px 0 0; }
+  a { color:var(--accent); }
+  ul { padding-left:1.2em; }
+  li { margin:4px 0; }
+  .table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 12px; border:1px solid var(--line); border-radius:8px; }
+  table { border-collapse:collapse; width:100%; min-width:520px; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:var(--card); }
+  tr:last-child td { border-bottom:0; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin:12px 0; }
+  footer { margin-top:40px; border-top:1px solid var(--line); padding-top:16px; font-size:.92rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="crumb"><a href="../../">← All policies / 전체 방침 목록</a></p>
+  <h1>Today Budget Privacy Policy</h1>
+  <p class="meta">Effective date: 2026-12-17 · Last updated: 2026-12-17</p>
+  <nav class="lang" aria-label="Language">
+    <a href="#en">English</a>
+    <a href="#ko" lang="ko">한국어</a>
+  </nav>
+
+  <!-- ============================ ENGLISH ============================ -->
+  <section id="en" lang="en">
+    <h2 class="langhead">English</h2>
+
+    <h2>1. Who we are</h2>
+    <p>This policy applies to the <strong>Today Budget</strong> app (Android package <code>com.todaybudget.tracker</code>, and the iOS version), operated by Hojung Kim, an individual developer ("we", "us"). Today Budget works without an account and does not connect to your bank. See also the <a href="../terms/">Terms of Use</a>.</p>
+
+    <h2>2. Summary</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>What is handled</th><th>Why</th><th>Shared with</th></tr></thead>
+      <tbody>
+        <tr><td>Expenses, fixed costs, categories and settings (stored on your device only)</td><td>App features</td><td>No one — we never receive it</td></tr>
+        <tr><td>Advertising ID, IP address, device and ad interaction data</td><td>Ads</td><td>Google (AdMob)</td></tr>
+      </tbody>
+    </table></div>
+    <p>We do not run servers, and we do not receive, sell or share the data stored in the app. The advertising SDK in the app collects some data, as described in section 5.</p>
+
+    <h2>3. Data stored on your device</h2>
+    <ul>
+      <li>Expenses: amount, category, date and an optional note (up to 100 characters).</li>
+      <li>Fixed costs: name (up to 30 characters), amount, category and due day of the month, and whether each one was marked paid or skipped for each budget period.</li>
+      <li>Categories: the built-in categories and any you create (name, icon and color).</li>
+      <li>Settings: currency, monthly living budget and the day your month starts.</li>
+      <li>App state: whether setup is complete, a flag used to finish "Delete all data" if the app closes midway, the version of the saved data format, whether your first session is complete, and when the last full-screen ad was shown (the app currently shows no full-screen ads).</li>
+    </ul>
+    <p>The app does not ask for your name, email, bank account or location. Please do not put sensitive information such as account or card numbers in notes.</p>
+
+    <h3>Backups and CSV export</h3>
+    <ul>
+      <li><strong>Android:</strong> automatic backup is on. Only the expense database and the app settings may be included in your device's backup to your Google account. You can turn this off in your device settings.</li>
+      <li><strong>iPhone:</strong> app data may be included in your device backup or iCloud backup, according to your device settings.</li>
+      <li><strong>CSV export:</strong> the app writes the file to its temporary folder, hands it to the system share sheet, and deletes the temporary file when the share sheet closes. Where the file goes next is up to the app you choose, and that app's policy applies.</li>
+    </ul>
+
+    <h2>4. Third-party services</h2>
+    <ul>
+      <li>Google AdMob and User Messaging Platform (ads and consent) — <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>, <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from apps that use its services</a></li>
+    </ul>
+    <p>The app itself does not use analytics or crash-reporting services; the Google ad SDK may collect crash and performance (diagnostic) data, as described in section 5.</p>
+
+    <h2>5. Advertising and consent</h2>
+    <p>The app shows Google AdMob banner ads only at the bottom of the History and Stats screens. There are no ads on the Home, entry or Settings screens, and no full-screen or rewarded ads. To deliver and measure ads and prevent fraud, Google may collect your advertising ID, IP address, approximate location, device information, ad interactions and crash and performance (diagnostic) data. Users in the EEA, the UK and Switzerland are asked for consent first, and no ads are requested before the consent step is complete.</p>
+    <ul>
+      <li>Change your ad consent: <strong>Settings &gt; Ad privacy options</strong> (shown when consent applies in your region).</li>
+      <li>Android: reset or delete your advertising ID in <strong>Settings &gt; Privacy &gt; Ads</strong> (menu names vary by device).</li>
+      <li>iPhone: the app does not ask for permission to track (App Tracking Transparency), so your advertising identifier (IDFA) is not available to the app or its ad SDK.</li>
+    </ul>
+
+    <h2>6. Permissions</h2>
+    <ul>
+      <li><strong>Internet:</strong> only to load ads.</li>
+      <li><strong>Network state, advertising ID, ad attribution and ad topics (Android Privacy Sandbox), wake lock and foreground service:</strong> added by the Google ad SDK and its libraries to deliver and measure ads. They do not show notifications.</li>
+      <li><strong>An app-internal permission</strong> added by the AndroidX library, used only inside the app; it gives no access to your data.</li>
+    </ul>
+    <p>The app asks for no permissions at runtime. It does not use notifications, and does not access your contacts, photos, files, camera, microphone, location or SMS messages.</p>
+
+    <h2 id="delete-data">7. Retention and deletion</h2>
+    <p>There is no automatic deletion period: your data stays on your device until you delete it. Advertising data is kept by Google according to its policies.</p>
+    <div class="box">
+      <p><strong>How to delete your data</strong></p>
+      <ul>
+        <li>In the app: <strong>Settings &gt; Delete all data</strong>. After two confirmations, all expenses, fixed costs, categories and settings are deleted and cannot be restored. You can export to CSV first from the same screen.</li>
+        <li>Uninstall the app, or clear its storage (Android: Settings &gt; Apps &gt; Today Budget &gt; Storage &gt; Clear data).</li>
+        <li>Backup copies: an older copy in your Google backup is replaced at the next automatic backup; you can also delete it, or an iPhone/iCloud backup, in your device or account settings.</li>
+        <li>Because there is no account or server, we hold no data about you to delete.</li>
+      </ul>
+    </div>
+
+    <h2>8. Your rights and choices</h2>
+    <p>You control all app data on your device and can export or delete it at any time. You can change ad consent or your advertising ID as described above. If you are in the EEA or the UK, you may also complain to your local data protection authority.</p>
+
+    <h2>9. Children</h2>
+    <p>Today Budget is intended for users aged 13 and over. It is not directed at children under 13 (under 14 in Korea), and we do not knowingly collect their personal information.</p>
+
+    <h2>10. Security</h2>
+    <p>App data stays on your device and is protected by your device's security. Ad requests made by the Google SDK use encrypted connections.</p>
+
+    <h2>11. International transfers</h2>
+    <p>Data collected by Google AdMob may be processed in countries other than yours, including the United States.</p>
+
+    <h2>12. Changes to this policy</h2>
+    <p>We will post any changes on this page and update the date above.</p>
+
+    <h2>13. Contact</h2>
+    <p>Hojung Kim<br>Email: <a href="mailto:dev.hojung@gmail.com">dev.hojung@gmail.com</a></p>
+  </section>
+
+  <!-- ============================ 한국어 ============================ -->
+  <section id="ko" lang="ko">
+    <h2 class="langhead">한국어</h2>
+    <p class="meta">시행일: 2026년 12월 17일 · 최종 수정일: 2026년 12월 17일</p>
+
+    <h2>1. 운영자 및 적용 범위</h2>
+    <p>이 방침은 <strong>Today Budget</strong> 앱(Android 패키지 <code>com.todaybudget.tracker</code> 및 iOS 버전)에 적용되며, 운영자는 개인 개발자 김호정(이하 "운영자")입니다. Today Budget은 계정 없이 사용하며 은행과 연결하지 않습니다. <a href="../terms/">이용약관</a>도 함께 확인하세요.</p>
+
+    <h2>2. 요약</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th>처리 항목</th><th>목적</th><th>제공·위탁 대상</th></tr></thead>
+      <tbody>
+        <tr><td>지출·고정 지출·카테고리·설정(기기에만 저장)</td><td>앱 기능 제공</td><td>없음 — 운영자에게 전송되지 않음</td></tr>
+        <tr><td>광고 ID, IP 주소, 기기·광고 상호작용 정보</td><td>광고</td><td>Google(AdMob)</td></tr>
+      </tbody>
+    </table></div>
+    <p>운영자는 서버를 운영하지 않으며 앱에 저장된 정보를 받거나 판매·공유하지 않습니다. 다만 앱에 포함된 광고 SDK가 5항과 같이 일부 정보를 수집합니다.</p>
+
+    <h2>3. 기기에 저장되는 정보</h2>
+    <ul>
+      <li>지출: 금액, 카테고리, 날짜, 선택 입력 메모(최대 100자).</li>
+      <li>고정 지출: 이름(최대 30자), 금액, 카테고리, 매월 납부일, 기간별 납부·건너뜀 표시.</li>
+      <li>카테고리: 기본 카테고리와 직접 만든 카테고리(이름·아이콘·색).</li>
+      <li>설정: 통화, 월 생활비, 한 달 시작일.</li>
+      <li>앱 동작 기록: 처음 설정 완료 여부, "모든 데이터 삭제" 도중 앱이 닫혔을 때 삭제를 마무리하기 위한 표시, 저장 데이터 형식 버전, 첫 세션을 마쳤는지 여부, 마지막 전면 광고 표시 시각(현재 전면 광고는 표시하지 않음).</li>
+    </ul>
+    <p>앱은 이름·이메일·은행 계좌·위치를 묻지 않습니다. 메모에 계좌번호·카드번호 같은 민감한 정보를 적지 마세요.</p>
+
+    <h3>백업과 CSV 내보내기</h3>
+    <ul>
+      <li><strong>Android:</strong> 자동 백업이 켜져 있습니다. 지출 데이터베이스와 앱 설정만 이용자의 Google 계정 기기 백업에 포함될 수 있으며, 기기 설정에서 끌 수 있습니다.</li>
+      <li><strong>iPhone:</strong> 기기 설정에 따라 앱 데이터가 기기 백업이나 iCloud 백업에 포함될 수 있습니다.</li>
+      <li><strong>CSV 내보내기:</strong> 앱 임시 폴더에 파일을 만들어 시스템 공유 창으로 넘기고, 공유 창이 닫히면 임시 파일을 지웁니다. 이후 파일이 저장·전송되는 곳은 이용자가 고른 앱이 정하며, 그 앱의 방침이 적용됩니다.</li>
+    </ul>
+
+    <h2>4. 외부 서비스 (개인정보 처리 위탁)</h2>
+    <ul>
+      <li>Google LLC — AdMob·User Messaging Platform(광고 게재·동의 관리) — <a href="https://policies.google.com/privacy?hl=ko" rel="noopener">Google 개인정보처리방침</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noopener">Google의 파트너 앱 정보 사용 방식</a></li>
+    </ul>
+    <p>앱 자체는 분석·오류 보고 서비스를 사용하지 않습니다. 다만 Google 광고 SDK가 5항과 같이 충돌·성능(진단) 정보를 수집할 수 있습니다.</p>
+
+    <h2>5. 광고와 동의</h2>
+    <p>앱은 내역·통계 화면 하단에만 Google AdMob 배너 광고를 표시합니다. 홈·입력·설정 화면에는 광고가 없고, 전면 광고·보상형 광고도 없습니다. 광고 제공·성과 측정·부정 행위 방지를 위해 Google이 광고 ID, IP 주소, 대략적인 위치, 기기 정보, 광고 상호작용 정보, 충돌·성능(진단) 정보를 수집할 수 있습니다(자동 수집 장치). EEA·영국·스위스 이용자에게는 먼저 동의를 받으며, 동의 절차가 끝나기 전에는 광고를 요청하지 않습니다.</p>
+    <ul>
+      <li>광고 동의 변경: <strong>설정 &gt; 광고 개인정보 옵션</strong>(동의가 적용되는 지역에서 표시).</li>
+      <li>Android 광고 ID 재설정·삭제: <strong>설정 &gt; 개인정보 보호 &gt; 광고</strong>(기기마다 메뉴 이름이 다를 수 있음).</li>
+      <li>iPhone: 앱이 추적 허용(앱 추적 투명성)을 요청하지 않으므로, 앱과 광고 SDK는 광고 식별자(IDFA)를 사용할 수 없습니다.</li>
+    </ul>
+
+    <h2>6. 권한</h2>
+    <ul>
+      <li><strong>인터넷:</strong> 광고를 불러올 때만 사용합니다.</li>
+      <li><strong>네트워크 상태, 광고 ID, 광고 기여 분석·광고 주제(Android 개인정보 보호 샌드박스), 절전 모드 해제(wake lock), 포그라운드 서비스:</strong> 광고 게재·측정을 위해 Google 광고 SDK와 그 라이브러리가 추가합니다. 알림을 표시하지 않습니다.</li>
+      <li><strong>앱 내부 전용 권한:</strong> AndroidX 라이브러리가 추가하며 앱 안에서만 쓰이고, 이용자 정보에 접근하지 않습니다.</li>
+    </ul>
+    <p>앱은 실행 중 권한을 요청하지 않습니다. 알림을 사용하지 않으며 연락처, 사진, 파일, 카메라, 마이크, 위치, 문자 메시지에는 접근하지 않습니다.</p>
+
+    <h2 id="delete-data-ko">7. 보유 기간과 삭제 (파기)</h2>
+    <p>자동 삭제 기한은 없으며, 데이터는 이용자가 지울 때까지 기기에 남습니다. 광고 정보는 Google 정책에 따라 보관됩니다.</p>
+    <div class="box">
+      <p><strong>데이터 삭제 방법</strong></p>
+      <ul>
+        <li>앱에서: <strong>설정 &gt; 모든 데이터 삭제</strong>. 두 번 확인하면 모든 지출·고정 지출·카테고리·설정이 지워지며 되살릴 수 없습니다. 같은 화면에서 먼저 CSV로 내보낼 수 있습니다.</li>
+        <li>앱을 삭제하거나 기기 설정에서 앱 저장공간을 지우세요(Android: 설정 &gt; 애플리케이션 &gt; Today Budget &gt; 저장공간 &gt; 데이터 삭제).</li>
+        <li>백업 사본: Google 백업에 남은 이전 사본은 다음 자동 백업 때 대체됩니다. 기기·계정 설정에서 해당 백업이나 iPhone·iCloud 백업을 직접 지울 수도 있습니다.</li>
+        <li>계정과 서버가 없으므로 운영자가 보관하는 삭제 대상 정보는 없습니다.</li>
+      </ul>
+    </div>
+
+    <h2>8. 이용자의 권리와 행사 방법</h2>
+    <p>기기의 앱 데이터는 이용자가 직접 관리하며 언제든 내보내거나 지울 수 있습니다. 위 방법으로 광고 동의·광고 ID를 바꿀 수 있습니다. 권리 관련 문의는 13항의 연락처로 해 주세요. EEA·영국 이용자는 거주국 감독기관에 민원을 낼 수 있습니다.</p>
+
+    <h2>9. 아동</h2>
+    <p>Today Budget은 13세 이상 이용자를 위한 앱입니다. 만 14세 미만 아동(해외는 13세 미만)을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+
+    <h2>10. 안전성 확보 조치</h2>
+    <p>앱 데이터는 기기에만 있으며 기기의 보안 기능으로 보호됩니다. Google SDK의 광고 요청은 암호화된 연결을 사용합니다.</p>
+
+    <h2>11. 개인정보의 국외 이전</h2>
+    <p>Google AdMob이 수집하는 정보(광고 ID, IP 주소, 기기·광고 상호작용 정보)는 광고 요청 시 네트워크로 Google LLC(미국 등)에 전송되어 Google 정책에 따라 보관될 수 있습니다. 광고 ID 삭제와 맞춤 광고 동의 철회로 이를 제한할 수 있습니다.</p>
+
+    <h2>12. 방침 변경</h2>
+    <p>변경 사항은 이 페이지에 게시하고 위 날짜를 갱신합니다.</p>
+
+    <h2>13. 문의 및 개인정보 보호책임자</h2>
+    <p>개인정보 보호책임자: 김호정<br>이메일: <a href="mailto:dev.hojung@gmail.com">dev.hojung@gmail.com</a></p>
+  </section>
+
+  <footer><a href="../../">← All policies / 전체 방침 목록</a></footer>
+</main>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # app-policies
 
-모든 앱의 개인정보처리방침을 모은 정적 사이트. GitHub Pages(`dev-hojung/app-policies`, 공개 저장소)로 게시한다. 게시는 대표 승인 후.
+모든 앱의 개인정보처리방침(과 일부 앱의 이용약관·지원 페이지)을 모은 정적 사이트. GitHub Pages(`dev-hojung/app-policies`, 공개 저장소)로 게시한다. 게시는 대표 승인 후.
 
 | 페이지 | 파일 | 공개 URL |
 |---|---|---|
@@ -11,6 +11,8 @@
 | Plain Interval | `plain-interval/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-interval/privacy/` |
 | Plain Cards | `plain-cards/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-cards/privacy/` (앱 상수도 하이픈으로 통일, #339) |
 | Calm Pour Sort | `calm-pour-sort/privacy/index.html` | `https://dev-hojung.github.io/app-policies/calm-pour-sort/privacy/` (시행 중, #413 · 앱 상수도 하이픈) |
+| Today Budget | `today-budget/privacy/index.html` | `https://dev-hojung.github.io/app-policies/today-budget/privacy/` (시행 중, #452 · 앱 상수 하이픈) |
+| Today Budget 이용약관 | `today-budget/terms/index.html` | `https://dev-hojung.github.io/app-policies/today-budget/terms/` (시행 중, #452 · 첫 약관 페이지, 목록 카드에서 링크) |
 | Plain Focus 지원 | `plain-focus/support/index.html` | `https://dev-hojung.github.io/app-policies/plain-focus/support/` (App Store 지원 URL, #339) |
 | Plain Interval 지원 | `plain-interval/support/index.html` | `https://dev-hojung.github.io/app-policies/plain-interval/support/` (App Store 지원 URL, #339) |
 | 404 | `404.html` | 없는 주소 전체 (GitHub Pages가 저장소 루트의 `404.html`을 보여 줌) |
@@ -24,7 +26,7 @@
 
 | 페이지 | 상태 |
 |---|---|
-| `index.html` | 게시 가능. 카드 6개(#410 Calm Pour Sort 추가), 상태 배지(`In effect · 시행 중` / `Draft · 초안`). **모든 카드에 방침·데이터 삭제 링크 2개** (#264). 초안도 목록에서 열린다 |
+| `index.html` | 게시 가능. 카드 7개(#410 Calm Pour Sort, #452 Today Budget 추가), 상태 배지(`In effect · 시행 중` / `Draft · 초안`). **모든 카드에 방침·데이터 삭제 링크 2개** (#264). 초안도 목록에서 열린다 |
 | `404.html` | 게시 가능 (#259). `noindex`. 링크는 `/app-policies/` 절대 경로만(어느 깊이의 주소에서도 열리므로). 모든 앱 방침 링크, 초안 버튼은 문구 끝에 `(Draft · 초안)` (#264) |
 | `plain-focus/privacy/` | **게시 가능.** 운영자명·연락처·시행일 채움(2026-11-22). Play Console 등록 URL: `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
 | `bounce-tower/privacy/` | **시행 중(2026-12-16 전환).** 시행일 2026-11-21(처음 게시일). 운영자·보호책임자 김호정 / Hojung Kim, 연락처 dev.hojung@gmail.com, 삭제 처리 기한 7일, Analytics 보관 기간 2개월(GA4 기본값 — Firebase 콘솔 설정을 바꾸면 이 값도 고친다) |
@@ -32,12 +34,13 @@
 | `plain-interval/privacy/` | **시행 중(2026-12-16 전환, #160).** 시행일 2026-12-04(처음 게시일). 원문 `hiit_interval_timer/docs/privacy_policy.md`(시행일 같이 채움, 최종 수정 2026-11-25) |
 | `plain-focus/support/`, `plain-interval/support/` | **게시 대기(#339, 2026-12-11 생성).** App Store 지원 URL용. 본문은 각 앱 `docs/app_store_listing.md` "지원 페이지 문안"을 그대로 옮기고, 이메일은 방침에 공개된 `dev.hojung@gmail.com`, 방침 링크는 `../privacy/`로 바꿨다. `noindex`·DRAFT 배너 없음, 날짜 줄 없음. 목록·404 카드에는 넣지 않음(카드 링크 규칙 유지). 문안은 iOS 기준("iOS Settings") — 이메일 최종 확정은 대표 |
 | `plain-cards/privacy/` | **시행 중(2026-12-16 전환, #259).** 시행일 2026-12-09(처음 게시일). 근거는 `plain_cards` 코드(sqflite 덱·카드, shared_preferences 설정, 광고 SDK만 네트워크 사용) |
+| `today-budget/privacy/`, `today-budget/terms/` | **시행 중(#452, 시행일 2026-12-17 제안 — 게시일과 다르면 대표 게시 전 날짜 수정: 각 페이지 EN·KO 2곳 + 앱 `docs/*.md` 2곳).** 근거는 `daily_budget_tracker` 코드(drift DB 4테이블 `lib/data/app_database.dart`, SharedPreferences 키 8개 `lib/core/storage/prefs_keys.dart`, 자동 백업 허용 목록 `res/xml/*backup_rules.xml`, 배너는 내역·통계만, 전면·보상형 없음, iOS ATT 미사용)와 출시 APK 권한 10줄(`daily_budget_tracker/docs/store_privacy_answers.md` 3장). 원문 `daily_budget_tracker/docs/privacy_policy.md`·`terms_of_use.md`. 약관은 금융 조언 아님·데이터 기기 저장·고의/중과실 면책 제외·전속관할 없음·Apple 표준 EULA 병행 적용. 앱 이름(가칭)·패키지 `com.todaybudget.tracker`·운영자/연락처·시행일·약관 법률 문구는 대표 확인 필요 |
 | `calm-pour-sort/privacy/` | **시행 중(#413, 시행일 2026-12-16 — 게시일과 다르면 대표 게시 전 날짜 2곳 수정).** #410 초안을 시행 전환: `DRAFT` 배너·`noindex` 삭제, 목록·404 시행 중 묶음. 근거는 `calm_pour_sort` 코드(shared_preferences 키 13개 `lib/core/storage/prefs_keys.dart` — #411에서 최소 이동 기록·효과음·기기 안 계측 로그 2개 추가, 광고 SDK만 네트워크 사용, 플레이 화면 광고 요청 0건, 전면은 6레벨부터·첫 세션 제외·3분 간격)와 병합 매니페스트 권한 9줄. 원문은 `calm_pour_sort/docs/privacy_policy.md`, Play Data safety 답변은 `calm_pour_sort/docs/data_safety.md`. 앱 이름(가칭)·패키지 `com.calmpoursort.app`·운영자/연락처·시행일은 제안값으로 채움(대표 확인 필요, #413 보고서) |
 
 - 운영자명(김호정 / Hojung Kim)과 연락처(dev.hojung@gmail.com)는 출시된 Strike Log 앱의 방침에 이미 공개된 값을 썼다.
 - 확인 도구에서 `mailto:` 링크를 허용하도록 수정했다.
 - 각 페이지는 단일 HTML(스타일 내장, JS·외부 리소스 없음). 영어(`#en`) 다음 한국어(`#ko`).
-- 계정 삭제 앵커(Play Console '데이터 삭제' URL 입력용): `strike-log/privacy/#delete-account`, `bounce-tower/privacy/#delete-data`, `plain-interval/privacy/#delete-data`, `plain-cards/privacy/#delete-data`, `calm-pour-sort/privacy/#delete-data`. 이 URL·앵커는 바꾸지 않는다.
+- 계정 삭제 앵커(Play Console '데이터 삭제' URL 입력용): `strike-log/privacy/#delete-account`, `bounce-tower/privacy/#delete-data`, `plain-interval/privacy/#delete-data`, `plain-cards/privacy/#delete-data`, `calm-pour-sort/privacy/#delete-data`, `today-budget/privacy/#delete-data`. 이 URL·앵커는 바꾸지 않는다.
 - 방침 페이지 공통 틀(#259): 상단·하단 "← All policies" 링크, 스크롤해도 남는 EN/KO 바(CSS `position: sticky`, 높이 65px), 앵커 가림 방지(`scroll-margin-top: 80px`), 영어 날짜 줄과 한국어 섹션 맨 위 날짜 줄(값이 같아야 함). 본문(`section#en`·`#ko`)은 이 틀 작업에서 바꾸지 않았다.
 - 게시 전 `[대표 확인 필요: …]` 문자열을 모두 실제 값으로 바꾼다: `grep -rn "대표 확인 필요" .`
 - **초안 공개 노출(#264):** 초안 페이지도 목록·404에서 공개 링크되므로, 초안에 남은 `[대표 확인 필요: …]` 문구가 사용자에게 그대로 보인다. 게시 전에 값을 채울지, 이대로 공개할지 대표가 확인한다. 초안은 `noindex`라 검색에는 나오지 않는다.
@@ -53,7 +56,8 @@
 - 목록: 카드 순서, 배지 글자와 `DRAFTS` 일치, **`APPS`의 모든 카드**에 방침·삭제 링크 2개(카드 안 링크는 자기 앱 `<슬러그>/privacy/`만), `meta description`에 모든 앱
 - 404: 방침 링크 집합 = `APPS` 전체, 초안 버튼은 문구에 `(Draft · 초안)`이 있고 시행 중 버튼에는 없음
 - 지원 페이지(`SUPPORTS`, #339): 상단·하단 목록 링크, `nav.lang`(#en·#ko), `section#en`·`#ko`, `mailto:` 링크, 두 섹션 모두 `../privacy/` 링크, `noindex` 금지, `<대표 확정 …>`·`[대표 확인 필요: …]` 잔존 금지
-- 등록 누락: 저장소의 `*/privacy/index.html` 폴더가 `APPS`에 없으면 실패. `*/support/` 폴더가 `SUPPORTS`에 없으면 실패. `DRAFTS` 항목이 `APPS` 방침이 아니면(오타) 실패
+- 약관 페이지(`TERMS`, #452): 방침 공통 틀(상단·하단 목록 링크, sticky `nav.lang`, `scroll-margin-top`, 영·한 날짜 줄 일치), EN/KO h2 개수 일치, 두 섹션 모두 `../privacy/` 링크, `mailto:` 링크, `noindex`·`DRAFT` 금지, 자리표시 잔존 금지. 약관이 있는 앱은 목록 카드에 `<슬러그>/terms/` 링크가 반드시 있어야 하고(그 외 앱 카드는 `privacy/`만), 앱 코드의 `/app-policies/<슬러그>/terms` 상수도 폴더와 같아야 한다(없으면 실패)
+- 등록 누락: 저장소의 `*/privacy/index.html` 폴더가 `APPS`에 없으면 실패. `*/support/` 폴더가 `SUPPORTS`에 없으면 실패. `*/terms/` 폴더가 `TERMS`에 없거나 `TERMS` 항목이 `APPS` 앱이 아니면 실패. `DRAFTS` 항목이 `APPS` 방침이 아니면(오타) 실패
 - 시행 중 페이지(목록·404·모든 앱 방침)에 `[대표 확인 필요: …]`가 남아 있으면 실패
 - 초안(현재 없음 — 게시 = 시행) 표시: `noindex`, `DRAFT` 배너. 시행 중 페이지에는 `noindex` 금지
 - 앱 상수 정합(#410): 옆 폴더에 앱 코드가 있으면(`../<앱 폴더>/…`, 목록은 `APP_URL_SOURCES`) 앱의 방침 URL 상수에 들어 있는 슬러그가 이 저장소 폴더와 같은지 본다. 시행 중 앱이 다르면 실패하고, 초안 앱이 다르면 `WARN`(통과)이다. `--strict`로 실행하면 초안도 실패한다. 앱 코드가 없으면 `skipped`로 처리한다
@@ -110,6 +114,16 @@
 5. README 페이지 표·게시 상태 표에 행 추가.
 6. `python3 tools/check_policies.py` → `ALL OK`. **2~4단계 중 하나라도 빠뜨리면 점검이 실패한다**(#264): `APPS`에 없는 방침 폴더, `APPS`에 있는데 카드·링크·404 버튼이 없는 앱, 초안 표시가 없는 404 버튼 모두 `FAILED`.
 
+## 앱 약관 추가 절차 (#452, 다른 앱에 재사용)
+
+1. `<슬러그>/terms/index.html` 생성: `today-budget/terms/index.html`을 복사해 공통 틀(상단 목록 링크, 영·한 날짜 줄, sticky EN/KO 바, 하단 목록 링크, OG `<meta>`)을 유지하고 본문은 앱 기능 근거로 쓴다. 게시 = 시행이므로 `DRAFT`·`noindex` 없이 쓴다. 두 섹션 모두 `../privacy/` 링크와 `mailto:` 문의를 넣는다.
+2. 쓰지 않는 문구: 고의·중과실까지 면책하는 표현(약관규제법 제7조), 운영자 소재지 전속관할(제14조), 실제 없는 기능. 책임 제한에는 "고의·중대한 과실 및 법령상 제한할 수 없는 책임은 제외" 단서를 둔다. iOS 앱은 Apple 표준 EULA 병행 적용 조항을 둔다.
+3. `tools/check_policies.py`: `TERMS`에 `<슬러그>/terms/index.html` 추가. 앱이 `APP_URL_SOURCES`에 없으면 추가.
+4. `index.html` 해당 앱 카드 `card-links`에 `<a href="<슬러그>/terms/">Terms of Use / 이용약관</a>` 추가(404에는 넣지 않음).
+5. 앱 코드: `AppInfo.termsUrl`(`…/app-policies/<슬러그>/terms/`)과 설정 화면 "이용약관" 행, ARB en/ko, URL 회귀 테스트.
+6. 원문 `<앱>/docs/terms_of_use.md`를 게시본과 같게 둔다. README 페이지 표·게시 상태 표에 행 추가.
+7. `python3 tools/check_policies.py --strict` → `ALL OK`. 3~5단계 중 하나라도 빠지면 실패한다.
+
 ## 앱별 기존 방침 URL (#32 조사, 2026-11-22)
 
 | 앱 | 앱 안 링크 | 현재 쓰는 웹 URL | 비고 |
@@ -117,6 +131,7 @@
 | Plain Focus | `AppInfo.privacyPolicyUrl` = `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` | 위와 같음 | 이 저장소가 원본 |
 | Plain Cards | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/plain-cards/privacy/` (#339 하이픈 통일) | 위와 같음(초안, 200) | 앱 변경은 커밋·빌드 전까지 미반영 |
 | Strike Log | `LegalUrls.privacyPolicy` = `https://dev-hojung.github.io/app-policies/strike-log/privacy/` (#132, `lib/core/constants/legal_urls.dart`). 서버 `GET /privacy`도 `PRIVACY_POLICY_REDIRECT=true`일 때 같은 주소로 리다이렉트 | 옛 방침 `https://dev-hojung.github.io/strike_log_app/privacy` (`strike_log_app/docs/`, 시행일 2026-05-22) | 앱이 이미 이 저장소 주소를 씀 → 시행 전환 필요(#265). Play Console URL 교체·옛 방침 정리는 대표 작업 |
+| Today Budget | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/today-budget/privacy/`, `AppInfo.termsUrl` 기본값 = `…/today-budget/terms/` (#452, `test/app_info_test.dart`) | 이 저장소 `today-budget/privacy/`·`terms/`(시행 중, 게시 대기) | 게시 전에는 앱 링크가 404. 앱 변경은 커밋·빌드 전까지 미반영 |
 | Calm Pour Sort | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/calm-pour-sort/privacy/` (#413 하이픈 수정, `test/app_info_test.dart`) | 이 저장소 `calm-pour-sort/privacy/`(시행 중) | 앱 변경은 커밋·빌드 전까지 미반영. `app_scope.dart`에는 #411 변경도 섞여 있으니 커밋 때 주의 |
 | Bounce Tower | 없음 (Flutter·WebView 코드에 방침 URL 없음) | `https://dev-hojung.github.io/bounce_tower/privacy`, `/delete-account` (`bounce_tower/docs/`) | 이 저장소 페이지는 초안. 교체 여부는 대표 결정 |
 
