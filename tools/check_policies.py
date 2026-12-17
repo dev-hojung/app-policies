@@ -43,7 +43,7 @@ APPS = {
     "strike-log": "Strike Log",
     "bounce-tower": "Bounce Tower",
     "calm-pour-sort": "Calm Pour Sort",
-    "today-budget": "Today Budget",
+    "today-budget": "Plain Budget",
 }
 # Play Console "data deletion" anchor per app (EN; KO adds "-ko").
 DELETE_ANCHOR = {"strike-log": "delete-account"}
