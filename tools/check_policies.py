@@ -51,7 +51,11 @@ POLICIES = [f"{slug}/privacy/index.html" for slug in APPS]
 # Store "support URL" pages (#339). Not linked from index/404 cards.
 SUPPORTS = ["plain-focus/support/index.html", "plain-interval/support/index.html"]
 # Terms of use pages (#452). Linked from the app's index card (not from 404).
-TERMS = ["today-budget/terms/index.html"]
+TERMS = [
+    "strike-log/terms/index.html",
+    "bounce-tower/terms/index.html",
+    "today-budget/terms/index.html",
+]  # #454: Strike Log, Bounce Tower
 FILES = ["index.html", "404.html"] + POLICIES + SUPPORTS + TERMS
 PLACEHOLDER = re.compile(r"\[대표 확인 필요: [^\]]+\]")
 # Pages that are published but not yet in effect: must carry noindex + DRAFT
@@ -88,6 +92,7 @@ APP_URL_SOURCES = {
     "plain-interval": "hiit_interval_timer/lib/app_scope.dart",
     "plain-cards": "plain_cards/lib/app_scope.dart",
     "strike-log": "strike_log_app/lib/core/constants/legal_urls.dart",
+    "bounce-tower": "bounce_tower/lib/main.dart",  # #454 policyUrls (in-app privacy/terms)
     "calm-pour-sort": "calm_pour_sort/lib/app_scope.dart",
     "today-budget": "daily_budget_tracker/lib/app_scope.dart",
 }

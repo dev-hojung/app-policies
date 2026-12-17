@@ -7,6 +7,8 @@
 | 목록 | `index.html` | `https://dev-hojung.github.io/app-policies/` |
 | Strike Log | `strike-log/privacy/index.html` | `https://dev-hojung.github.io/app-policies/strike-log/privacy/` |
 | Bounce Tower | `bounce-tower/privacy/index.html` | `https://dev-hojung.github.io/app-policies/bounce-tower/privacy/` |
+| Strike Log 이용약관 | `strike-log/terms/index.html` | `https://dev-hojung.github.io/app-policies/strike-log/terms/` (시행 중 작성, #454 · 앱 내장 약관(2026-05-22) 개정판, 목록 카드에서 링크) |
+| Bounce Tower 이용약관 | `bounce-tower/terms/index.html` | `https://dev-hojung.github.io/app-policies/bounce-tower/terms/` (시행 중 작성, #454 · 첫 약관, 목록 카드·앱 계정 창에서 링크) |
 | Plain Focus | `plain-focus/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
 | Plain Interval | `plain-interval/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-interval/privacy/` |
 | Plain Cards | `plain-cards/privacy/index.html` | `https://dev-hojung.github.io/app-policies/plain-cards/privacy/` (앱 상수도 하이픈으로 통일, #339) |
@@ -30,6 +32,8 @@
 | `404.html` | 게시 가능 (#259). `noindex`. 링크는 `/app-policies/` 절대 경로만(어느 깊이의 주소에서도 열리므로). 모든 앱 방침 링크, 초안 버튼은 문구 끝에 `(Draft · 초안)` (#264) |
 | `plain-focus/privacy/` | **게시 가능.** 운영자명·연락처·시행일 채움(2026-11-22). Play Console 등록 URL: `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` |
 | `bounce-tower/privacy/` | **시행 중(2026-12-16 전환).** 시행일 2026-11-21(처음 게시일). 운영자·보호책임자 김호정 / Hojung Kim, 연락처 dev.hojung@gmail.com, 삭제 처리 기한 7일, Analytics 보관 기간 2개월(GA4 기본값 — Firebase 콘솔 설정을 바꾸면 이 값도 고친다) |
+| `strike-log/terms/` | **시행 중으로 작성(#454, 시행일 2026-12-17 제안).** 기존 회원 약관 개정이라 약관 2항대로 **앱 안 공지 7일(불리하면 30일) 뒤 게시**하고, 게시일로 날짜 4곳(EN·KO 각 2곳)을 고친다. 근거: 앱 내장 약관(`strike_log_app` `terms_of_service_page.dart` #454 이전판), 클럽 체험 30일·만료 뒤 제한(`strike_log_api/src/groups/README.md` #207, `auth/club-access.guard.ts`, `games/games.service.ts`), 광고 배너·전면(`strike_log_app/lib/core/README.md`), 신고 경로(계정 설정 > 관리자 문의). 바뀐 점: 실명 삭제, 광고 현재형, 신고 조항(24시간 확인 — 대표 확인 필요), 홍보 무상 이용 삭제, 분쟁 면책 축소·고의/중과실 단서, Apple EULA 조항. **차단 기능은 없어 쓰지 않음**(후속 과제) |
+| `bounce-tower/terms/` | **시행 중으로 작성(#454, 시행일 2026-12-17 제안 — 게시일과 다르면 EN·KO 2곳씩 수정).** 근거: 익명 계정·`ACCT_LINK_ENABLED=false`·닉네임 2~12자·삭제 경로(`bounce_tower/assets/www/index.html`), 전면·보상형(`lib/ads.dart`), IAP 패키지 없음(`pubspec.yaml`). 앱 링크는 `lib/main.dart` `policyUrls`(앱 업데이트 전까지 미반영) |
 | `strike-log/privacy/` | **시행 중(2026-12-16 전환, #265).** 시행일 2026-12-12(#358 대표 결정). 운영자명 김호정/Hojung Kim, 삭제 처리 기한 7일, Discord 문의 사본 보관 90일, 서버 리전 미국 서부(Railway US West). 대표 작업: 서버 `PRIVACY_POLICY_REDIRECT=true`, Play Console URL 교체 |
 | `plain-interval/privacy/` | **시행 중(2026-12-16 전환, #160).** 시행일 2026-12-04(처음 게시일). 원문 `hiit_interval_timer/docs/privacy_policy.md`(시행일 같이 채움, 최종 수정 2026-11-25) |
 | `plain-focus/support/`, `plain-interval/support/` | **게시 대기(#339, 2026-12-11 생성).** App Store 지원 URL용. 본문은 각 앱 `docs/app_store_listing.md` "지원 페이지 문안"을 그대로 옮기고, 이메일은 방침에 공개된 `dev.hojung@gmail.com`, 방침 링크는 `../privacy/`로 바꿨다. `noindex`·DRAFT 배너 없음, 날짜 줄 없음. 목록·404 카드에는 넣지 않음(카드 링크 규칙 유지). 문안은 iOS 기준("iOS Settings") — 이메일 최종 확정은 대표 |
@@ -130,10 +134,10 @@
 |---|---|---|---|
 | Plain Focus | `AppInfo.privacyPolicyUrl` = `https://dev-hojung.github.io/app-policies/plain-focus/privacy/` | 위와 같음 | 이 저장소가 원본 |
 | Plain Cards | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/plain-cards/privacy/` (#339 하이픈 통일) | 위와 같음(초안, 200) | 앱 변경은 커밋·빌드 전까지 미반영 |
-| Strike Log | `LegalUrls.privacyPolicy` = `https://dev-hojung.github.io/app-policies/strike-log/privacy/` (#132, `lib/core/constants/legal_urls.dart`). 서버 `GET /privacy`도 `PRIVACY_POLICY_REDIRECT=true`일 때 같은 주소로 리다이렉트 | 옛 방침 `https://dev-hojung.github.io/strike_log_app/privacy` (`strike_log_app/docs/`, 시행일 2026-05-22) | 앱이 이미 이 저장소 주소를 씀 → 시행 전환 필요(#265). Play Console URL 교체·옛 방침 정리는 대표 작업 |
+| Strike Log | `LegalUrls.privacyPolicy` = `https://dev-hojung.github.io/app-policies/strike-log/privacy/` (#132, `lib/core/constants/legal_urls.dart`), `LegalUrls.termsOfService` = `…/strike-log/terms/` (#454, `test/terms_of_service_page_test.dart`). 서버 `GET /privacy`도 `PRIVACY_POLICY_REDIRECT=true`일 때 같은 주소로 리다이렉트 | 옛 방침 `https://dev-hojung.github.io/strike_log_app/privacy` (`strike_log_app/docs/`, 시행일 2026-05-22) | 앱이 이미 이 저장소 주소를 씀 → 시행 전환 필요(#265). Play Console URL 교체·옛 방침 정리는 대표 작업 |
 | Today Budget | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/today-budget/privacy/`, `AppInfo.termsUrl` 기본값 = `…/today-budget/terms/` (#452, `test/app_info_test.dart`) | 이 저장소 `today-budget/privacy/`·`terms/`(시행 중, 게시 대기) | 게시 전에는 앱 링크가 404. 앱 변경은 커밋·빌드 전까지 미반영 |
 | Calm Pour Sort | `AppInfo.privacyPolicyUrl` 기본값 = `https://dev-hojung.github.io/app-policies/calm-pour-sort/privacy/` (#413 하이픈 수정, `test/app_info_test.dart`) | 이 저장소 `calm-pour-sort/privacy/`(시행 중) | 앱 변경은 커밋·빌드 전까지 미반영. `app_scope.dart`에는 #411 변경도 섞여 있으니 커밋 때 주의 |
-| Bounce Tower | 없음 (Flutter·WebView 코드에 방침 URL 없음) | `https://dev-hojung.github.io/bounce_tower/privacy`, `/delete-account` (`bounce_tower/docs/`) | 이 저장소 페이지는 초안. 교체 여부는 대표 결정 |
+| Bounce Tower | `lib/main.dart` `policyUrls` = `…/app-policies/bounce-tower/privacy/`, `…/bounce-tower/terms/` (#454, 계정 창 "Privacy policy · Terms of use" → 네이티브 `openPolicy` 허용 목록, `test/policy_links_test.dart`) | App Store 방침·지원 URL은 아직 옛 주소 `https://dev-hojung.github.io/bounce_tower/privacy` (`store/appstore.md`) | 앱 변경은 빌드·제출 전까지 미반영. App Store URL 통일은 다음 버전 제출 때 대표 결정 |
 
 ## 게시 전제 조건 (Strike Log)
 
